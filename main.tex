@@ -1,0 +1,28 @@
+\documentclass{book}
+\usepackage{graphicx, amsmath, amssymb, listings, tabularx, minted, float, url, tikz, verbatim, cprotect}
+\lstset{breaklines=true}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{positioning, arrows.meta, calc, decorations.pathreplacing, math}
+
+\usepackage[numbers]{natbib}
+\lstset{breaklines=true}
+
+\title{Introduction to Data Science: Techniques, Tools, and Tips}
+\author{Paul Mayer}
+\date{}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\input{Chapters/Intro.tex}
+\input{Chapters/Ch1 What Is Data}
+\input{Chapters/Ch Python Basics}
+\input{Chapters/Ch Numpy}
+\input{Chapters/Ch Tabular Data}
+\input{Chapters/Ch Visualizing Data}
+\input{Chapters/Ch Probability}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{bibby}
+\end{document}

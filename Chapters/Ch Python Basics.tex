@@ -1,0 +1,1160 @@
+\chapter{Getting Started with Python}
+\section{Programming Languages}
+The main tool data scientists use to process and analyze data is a computer, so it's important to understand how to use one.  While you may be familiar with using a computer with a keyboard and mouse, data scientists often use a programming language to ``speak'' to a computer more precisely and effectively.  A \textbf{programming language} allows you to give a computer specific step-by-step instructions to perform a desired task.  Think of it like a recipe - a computer program is made up of steps the computer can execute one after the other until it produces the desired result.  Each step in a computer program is called a \textbf{statement}, and typically makes up one line of code.  
+
+Throughout this book, we will use the Python programming language, but keep in mind there are other programming languages, such as C++, Java, and R that do the same job.  Once you learn to write code in one programming language, you can easily pick up others, as many of the principles such as loops and \verb+if+ statements are shared across virtually all programming languages.  What differs between programming languages is the syntax (the rules used to write statements) as well as how the code is eventually fed to the computer.
+The following is a statement in Python:
+\begin{minted}{python}
+a = 42
+\end{minted}
+Here, the \verb+=+ is called the assignment operator, and assigns the value \verb+42+ to the variable \verb+a+.
+
+We can print the value stored in a variable with the \verb+print+ command by writing the statement
+\begin{minted}{python}
+print(a)
+\end{minted}
+Which, when run, outputs \verb+42+.  
+
+\section{Setting Up Python on your Computer}
+\subsection{Text Editors}
+\label{sec:text_editors}
+Code is typically written in a \textbf{text editor}, which is a program that allows you to write and save text.  You may be familiar with text editors like Microsoft Word and Google Docs, which are great for writing documents intended for people to read, but programmers often use text editors specifically designed for writing code.  Throughout this book, we will use the free text editor VSCode, but you can use any text editor you like.  You can download VSCode from here: \url{https://code.visualstudio.com/}.
+
+A Python script is a file that ends with \verb+.py+, and opening a file with this extension in VSCode will automatically highlight sections of the code to make it more readable.  While Python scripts are useful for running large programs and creating libraries, many data scientists use Jupyter Notebooks instead of Python scripts for writing code.  Unlike a Python script, a Jupyter Notebook and allows sections of code, called cells, to be run immediately and independently.  Jupyter Notebooks are files that ends in \verb+.ipynb+, referring to the fact that they are an \textbf{I}nteractive \textbf{Py}thon \textbf{N}ote\textbf{b}ook.
+
+Jupyter Notebooks can make it much easier to debug as well as learn Python, as you can see results as soon as they are calculated, rather than having to wait for an entire program to finish.  However Jupyter Notebooks are good for more than simply debugging and learning Python: working data scientists and researchers use Jupyter Notebooks to visualize and explore data.
+
+\subsection{Anaconda}
+\label{sec:anaconda}
+While a version of Python may already come installed with your computer, we recommend you download Anaconda, which includes a version of Python as well as many packages you will find helpful for data science (a package is a collection of Python code you can add to your own projects; think of it like DLC for Python.  We will discuss Packages more in Section \ref{sec:python_packages}).  You can download the latest version of Anaconda here: \url{https://www.anaconda.com/download}
+
+% Once you install Anaconda, 
+
+\section{Python Basics}
+This section describes important Python concepts.  If you are new to programming, you may find it overwhelming at first -- if so, take it slow and don't be afraid to fire up VSCode and write a few lines of code for yourself to better understand what is going on.  Often, the author of this book will create a new Python notebook called \verb+Playground.ipynb+ whenever he needs to see if some code is doing what is expected.  With practice and time, these concepts will become second nature to you.
+
+\subsection{Python Variables}
+\label{sec:python_variables}
+In Python (and other programming languages), a \textbf{variable} is a symbolic name for a somthing stored in your computer's memory.  Like in algebra, a variable allows you to refer to something by name rather than by its value.  This makes it easy for you (or another programmer) to better understand what your code is doing.  A variable in Python is created using the assignment operator \verb+=+, where the item to the \emph{left} is the variable's name, and the item to the \emph{right} is the thing you want the variable to refer to.  
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](variable_name) at (0, 0) {variable\_name\strut};
+    \node[above right=0.0cm and \nodeSpacing of variable_name, anchor=north west, draw=teal, rounded corners, inner sep=\innerSepSize] (assignment) {=\strut};
+    \node[above right=0.0cm and \nodeSpacing of assignment, anchor=north west, draw=brown, rounded corners, inner sep = \innerSepSize] (value) {value\strut};
+    % --- Arrows and Annotations ---
+    % 1. variable_name keyword
+    \draw[<-, blue, thick] (variable_name) -- ++(-1.5, +0.7) node[left=0.7cm, above, annotation, text width=2.9cm, draw] {\footnotesize The \textbf{Name} of the variable (how you refer to it later)};
+    % 2. Assignment operator
+    \draw[<-, teal, thick] (assignment.north) -- ++(-0, 0.4) node[above, annotation, text width=3.8cm, draw] {\footnotesize The \textbf{assignment operator}, separates the variable name and the value assigned to it};
+
+    % 3. Value
+    \draw[<-, brown, thick] (value) -- ++(2.3, 0.7) node[right=.7cm, above, annotation, text width=3.0cm, draw] {\footnotesize The \textbf{value} assigned to the variable};
+
+\end{tikzpicture}
+\label{fig:python_assignment}
+\caption{The Assignment Operator in Python}
+\end{figure}
+
+
+For example, the following statement creates a variable named \verb+my_age+ and assigns it the value \verb+18+.
+\begin{minted}{python}
+my_age = 18
+\end{minted}
+You can easily ``see'' the value of a variable using the \verb+print()+ function (functions are discussed more in Section \ref{sec:python_functions}).  Inside the parenthesis, place the variable's name to see what it refers to.
+\begin{minted}{python}
+print(my_age)
+>>> 18
+\end{minted}
+Variable names in Python must start with a letter (they can contain numbers, but they cannot start with one), and cannot contain spaces.  Variable names are case sensitive, meaning \verb+my_age+ is a different variable than \verb+My_Age+ and \verb+My_age+.  Variables must be defined before they can be accessed, so if the Python interpreter tells you there is a \verb+NameError+, check the case of your variable's name and ensure the code that creates it or assigns it a value comes \emph{earlier} in your program than when you try to use.  In other words, make sure a variable first appears on the \emph{left-hand side} of an expression before occuring on the \emph{right-hand side}.
+
+We recommend you choose readable and informative variable names so you can quickly understand what each variable should represent based on the name.  Abbreviations are fine as long as they are clear; names like \verb+XXX+ and \verb+zzz+ are not\footnote{One of the authors of this book had a professor in college who would use variable names like this in code he would provide for homework assignments, making it difficult to understand what he was doing.  Don't do this!}. Python recommends naming variables using what is called \verb+snake_case+, where names that span multiple words have words separated by underscores \verb+_+, where each word is not capitalized\footnote{Programmers in other languages like C and C++ often use another format called camelCase, where the first letter of subsequent words are capitalized.}.  For instance, a variable representing my age in dog years could be called \verb+my_age_dog_years+.  
+
+There is an official style guide indicating how variables should be named, providing advice on cleanly formatting your code.  The current standard as of this writing is called PEP 8, which stands for Python Enhancement Proposal 8, and it includes guidelines on how you should use whitespaces, how to format comments, the number of characters in your variable names, and more.  You can read the style guide here, \url{https://peps.python.org/pep-0008/}.  Many courses, including Comp 140 at Rice, will take off points for not formatting your code correctly, even if the result of running your program is correct.  Code examples in this book prioritize readability and space, though it will generally adhere  to the PEP8 style guide when possible.
+\subsection{Comments}
+\label{sec:comments}
+\textbf{Comments} refers to text in your code that Python ignores.  Comments are used to add notes to make your code more readable and understandable to programmers.  This is useful both when sharing your code with others and when coming back to your code to help you remember what you were doing!  There are two types of comments in Python, a single-line comment and a multi-line comment.  A singe-line comment starts with the pound (hashtag) symbol \verb+#+, which indicates to Python you are starting a single-line comment.  Python will ignore any text after the \verb+#+ provided it is on the same line.
+\begin{minted}{python}
+my_age = 24
+# This is a single-line comment
+print(my_age)
+\end{minted}
+Multi-line comments begin and end with three single quotes \verb+'''+ or three double quotes \verb+"""+ (be sure you end your multi-line comment with three of same symbol you used to start it).  These are designed for comments that span multiple lines, and are often found at the start of a Python script on at the start of a Python function (functions will be discussed more in Section \ref{sec:python_functions}).  Any code found between the start
+and end symbols will be ignored by Python, as in the example below:
+\begin{minted}{python}
+my_age = 24
+"""
+This is a multi-line comment
+All this is ignored by Python, including
+my_age = 55
+"""
+print(my_age)
+>>> 24
+\end{minted}
+We recommend adding comments to your code to explain to your future self what you are doing or intending to do.  Comments can be taken overboard and explain every basic line, which is unecessary and can make your code \emph{less} readable.  With practice, you will find a balance that works for you.  With a combination of good variable names and helpful comments, you can make your code more understandable to yourself and others.
+
+\subsection{Python Data Types}
+\label{sec:python_data_types}
+Python features a variety of different \textbf{Data Types}, which determine the kind of value a variable can hold as well as what operations can be performed on it.  The most popular data types you will encounter in Python are shown in Table \ref{tab:python_data_types}.  When in doubt, you can use the \verb+type()+ function to find the data type of a given variable, such as:
+\begin{minted}{python}
+a = 4
+type(a)
+>>> int
+\end{minted}
+
+One of the most common sources of error is not being aware of the data type(s) involved in an operation, which can lead to unexpected behavior and bugs in your codes.  Sometimes, Python will throw an error, such as when you type \verb_4 + "5"_ (since addition is not defined between integers and strings).  Other times, Python may try to change the datatype to something else, which may or may not be what you want.  When in doubt, use the \verb+type()+ function to ensure a variable has the data type you want (or expect) it to have.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|l|l|l|X|}
+\hline
+\textbf{Type} & \textbf{Name} & \textbf{Example} & \textbf{What it's used for} \\
+\hline
+\verb+bool+ & Boolean Value & \verb+True+ & Values that are either on/off or true/false \\ \hline
+\verb+int+ & Integer & 4 & Whole numbers (no decimals) \\ \hline
+\verb+float+ & \footnotesize Floating-point number \small & \verb+-2.7+ & Numbers with decimals \\ \hline
+\verb+str+ & String & \verb+"Hello World"+ & Text (words and sentences) \\
+\hline
+\verb+list+ & List & \footnotesize \verb+[1, 2.0, "Three"]+ & A collection of items in a sequence \\ \hline
+\verb+dict+ & Dictionary & \footnotesize \verb+{1:"One", 2:"Two"}+ & Mappings between items \\ \hline
+% \footnotesize \verb+np.array+ & Numpy Array & \footnotesize \verb+np.array([1, 2, 3])+ & Vectors and Matrices \\ \hline
+% \footnotesize \verb+pd.DataFrame+ & DataFrame & See Chapter \ref{ch:tabular_data} & Tabular Data, Databases, Spreadsheets \\ \hline
+\end{tabularx}
+\caption{Popular Python Data Types}
+\label{tab:python_data_types}
+\normalsize
+\end{table}
+
+
+\subsubsection{Boolean Values}
+\textbf{Boolean values} (named after the 19th century British mathematician George Boole) are either \verb+True+ or \verb+False+.  Since computers are built out of transistors, which act as a switch which is On (True) or Off (False), Boolean values are naturally stored in computers as a ``bit,'' a word that is a portmanteau \textbf{b}inary dig\textbf{it}.  Don't be fooled by the simplicity of Boolean values -- they are incredibly powerful and often used in control flow which is discussed in Section \ref{sec:control_flow}.
+
+While Boolean values are useful for 2-valued categorical data (such as ``have you eaten your veggies today, Yes or No?''), they can also function as discrete values, where $0$ correspods to \verb+False+ and $1$ corresponds to \verb+True+.  For instance, consider the following expressions, where Python converts Boolean values to the numbers $0$ and $1$ automatically: 
+\begin{minted}{python}
+print(3 + True)
+>>> 4
+print(3 + False)
+>>> 3
+\end{minted}
+
+Boolean values in Python are represented by the words \verb+True+ and \verb+False+.  Unlike some other programming languages, True and False are capitalized in Python.  Case matters, so don't forget the capital ``T'' and ``F''!
+
+\subsubsection{Integers}
+\textbf{Integers} represent whole numbers, and they can be positive, zero, or negative.  While integers are often used to represent discrete values, you will also see them used to represent categorical values as well.  For instance, restaraunt reviews may be on a scale of 1-5 stars (an ordinal value), but it often makes sense to use integer values from 1-5 to encode them, since integers can easily be compared with Python's comparison operators, and thus reivews can be sorted by score.  Integers are defined in Python by typing in whole numbers without a decimal.
+\begin{minted}{python}
+val = 4
+type(val)
+>>> int
+\end{minted}
+
+\subsubsection{Floating-Point Numbers}
+\textbf{Floating-Point Numbers} represent numbers with decimals; the ``floating point'' name comes from the way these numbers are stored in a computer, which is with a decimal that can ``float'' around the signifigant digits.  You can think of floating-point as being stored in a format similar to scientific notation, meaning they can represent both very large and very small values easily.  
+
+The fact that floating-point numbers (often called \verb+float+'s) store numbers with decimals makes them well-suited for representing continuous values.  However, since computers are only built out of a finite number of transistors (and thus cannot represent numbers with infinite precision), you can run into small rounding errors when doing math, as seen below
+
+\begin{minted}{python}
+0.1 + 0.2
+>>> 0.30000000000000004
+\end{minted}
+
+While these errors can often be ignored in practice, they can accumulate in some scenarios and lead to larger errors.  When comparing floating point numbers (See Section \ref{sec:comparison_in_python}), the result of ``equals to'' is not always reliable, and should often be replaced by checking if the absolute difference between two floating-point numbers is larger than some really small value.
+
+The most common way to represent a floating-point number in Python is to write a number with a decinal, such as \verb+pi = 3.14159+.  You can also specify numbers in scientific notation using the letter \verb+e+ to represent a base of 10, with the number after being the exponent, such as \verb+an = 6.026e23+ representing $6.026 \cdot 10^{23}.$  If you perform any math between integers and floating-point numbers, Python will typically \textbf{cast} (meaning convert) the integers to floating-point numbers and the result will be a floating-point number.
+
+\subsubsection{Strings}
+A \textbf{string} represents a sequence (or ``string'' of characters), making them suited for text data.  Strings can be short or they can contain entire books.  Strings are typically used to represent categorical values (in particular nominal values).  To define a string in Python, use either double quotes \verb+"Hello World"+ or single quotes \verb+'Bye-Bye'+.
+\begin{minted}{python}
+a = "Hello World"
+type(a)
+>>> str
+\end{minted}
+
+\subsubsection{Lists}
+A \textbf{list} represents an ordered collection of items, called \emph{elements}.  Not all the items inside the list need to be the same data type, and lists can even include other lists.  For instance, the following are valid Python lists:
+\begin{minted}{python}
+a = 2.3
+b = ["apple", 4]
+c = [1, a, [-10], b]
+\end{minted}
+Lists are defined in Python using square brackets \verb+[]+, and subsequent items are separated by commas \verb+,+.  Items can be added to the end of an existing list using the \verb+.append()+ method, however note that this will change the underlying list (a process called mutation).  This is contrasted with many other methods we will discuss that return a \emph{new} object of the same type with the modification added to the new object, leavning the original object unchanged.  
+\begin{minted}{python}
+a = ["apple", "banana"]
+a.append("orange")
+print(a)
+>>> ['apple', 'banana', 'orange']
+\end{minted}
+
+If you would like to add an item at a specific place in a list, you can use the \verb+.insert()+ method, where you provide both the index of were you want the item added, followed by a comma and then the item to add.  Python indexing is discussed more in Section \ref{sec:indexing}, but one thing to be aware of is Python is 0-indexed, meaning the first element of a list has index $0$, the second element of a list has index $1$, and so on.  The following is an example of using the \verb+.insert()+ method on a list:
+\begin{minted}[breaklines]{python}
+fruits = ["apple", "banana"]
+# Insert into index 1, meaning it will be the 2nd element of the list
+fruits.insert(1, "grape")
+print(a)
+>>> ['apple', 'grape', 'banana']
+\end{minted}
+
+\subsubsection{Dictionaries}
+A \textbf{dictionary} is a collection of key-value pairs.  The name refers to a dictionary (like Mariam-Webster) where you ``look up'' a word to find the assosiated definition.  In a Python dictionary, keys are like the individual words in a physical dictionary, while the values are like the assosiated definitions.  
+
+One way to conceptualize dictionaries is like a mail room that has a lot of individual mailboxes.  You can think of each key as being an ``address'' for each mailbox, while thes values are what is inside each mailbox.  Duplicate keys are not allowed, as it wouldn't make sense to have two different mailboxes with the same address, but duplicate values are fine (two people can have the same letter delivered to each of them).
+
+Python dictionaries are created by using curly braces \verb+{}+, where the keys and values are separated by a colon \verb+:+, and subsequent key-value pairs are separated by commas.  For instance, the following defines a dictionary of peoples' scores in a game, where the key is the person's name and the value is their assosiated score:
+\begin{minted}{python}
+leaderboard = {"Edwin" : 12, "Winnie" : 96, "Paul" : 47}
+\end{minted}
+
+Dictionaries are great at representing data where individual items and people are associated with different data points.  In these cases, the dictionary's keys would be the name of each item or person, and the value would be the data assosiated with each item or person.  Like lists, dictionary values can be all sorts of things, including other dictionaries!  However, unlike lists, it is best to assume dictionaries are unordered, meaning you shouldn't assume the key-value pairs in the dictionary have a set position\footnote{As of Python 3.7, dictionaries do preserve order, while in older versions of Python, they did not.  However, to maintain compatibility with older versions of Python and to retain the purpose of what a dictionary should be used for, we recommend treating dictionaries as if they were unordered.  If you need to include an ``index'' to dictionay items, you can build this index into the dictionary's values; see Exercise \ref{ex:dictionary_order}.}.
+
+\subsubsection{Casting in Python}
+In computer programming, \textbf{casting} a value refers to the process of converting a variable's data type to another.  For instance, the \verb+"96"+ is a string containing the characters \verb+"9"+ and \verb+"6"+, while \verb+96+ is an integer with the numeric value 96. This difference is illustrated when trying to perform addition on these two  different data types:
+\begin{minted}{python}
+# String Addition
+print("96" + "17")
+>>> 9617
+# Integer Addition
+print(96 + 17)
+>>> 113
+\end{minted}
+Typically, you can cast one data type to another by putting the value you want to convert into parenthesis after the desired data type's name (you can see the types in the first column of Table \ref{tab:python_data_types}).  For instance, to create an integer from the string \verb+s = "96"+, you would write \verb+i = int(s)+.  
+
+Note that casting data this way does not modify the initial variable -- in the example above, \verb+s+ is still a string.  The expression \verb+int(s)+ assigns the integer \verb+96+ to a new variable \verb+i+.
+
+\subsection{Python Arithmetic Operations}
+\label{sec:python_arithmetic_operations}
+Python, like any programming language, has \textbf{arithmetic operations} so you can do math with numbers (and variables that refer to them) via the appropriate symbols.  A list of popular arithmetic operations can be found in Table \ref{tab:python_arithmetic_operations}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|} \hline
+\textbf{Operator} & \textbf{Symbol} & \textbf{Example} & \textbf{Result} \\ \hline
+Addition & \verb_+_ & \verb_2+3_ & 5 \\ \hline
+Subtraction & \verb+-+ & \verb+2-3+ & \verb+-1+ \\ \hline
+Multiplication & \verb+*+ & \verb+2*3+ & \verb+6+ \\ \hline
+Division & \verb+/+ & \verb+7/2.0+ & \verb+3.5+ \\ \hline
+Modulo (Remainder) & \verb+%+ & \verb+7%3+ & 1 \\ \hline
+Exponentiation & \verb+**+ & \verb+2**3+ & \verb+8+ \\ \hline
+\end{tabular}
+\caption{Arithmetic Operations in Python}
+\label{tab:python_arithmetic_operations}
+\end{table}
+
+Like in algebra, math in Python respects the standard order of operations PEMDAS\footnote{PEMDAS stands for the fact that Parentheses are calculated first, followed by Exponentiation, then Multiplication and Division together, and finally Addition and Subtraction together.  You can remember this with the acroynm ``Please Excuse My Drug Addicted Sister.''}, though it is recommended to add parentheses \verb+()+ to improve readability: 
+\begin{minted}{python}
+# No Parentheses, confusing to read
+print(3 + 5 * 2)
+>>> 13
+# Easier to understand
+print(3 + (5 * 2))
+>>> 13
+\end{minted}
+
+\subsection{Example: Mind Reading Program}
+\label{sec:mind_reading_program}
+The following section will go through writing a Python program to execute the following steps inspired by a ``mind reading'' trick you may have heard.  Here are the steps written out in English:
+\begin{enumerate}
+    \item Pick a number
+    \item Multiply your number by 2
+    \item Add 10 to the total you have
+    \item Divide the total by 2
+    \item Subtract the original number you picked
+\end{enumerate}
+If you follow the steps, you will end up with the number 5.  Try it out for yourself; can you figure out what the trick is?  We can easily translate these steps into a short Python program as follows:
+\begin{figure}[H]
+\begin{minted}{python}
+# Choose a number (Step 1)
+my_num = 7
+# Steps 2-5
+tot = my_num * 2
+tot = tot + 10
+tot = tot / 2
+final_res = tot - my_num
+print(final_res)
+>>> 5
+\end{minted}
+\label{fig:mind_reading_program}
+\caption{Mind Reading Program in Python}
+\end{figure}
+
+\subsection{Indexing}
+\label{sec:indexing}
+Strings, Lists, and Dictionaries act as containers, each storing a collection or sequence of items (in the case of a string, it is a sequence of individual characters).  \textbf{Indexing} refers to how one ``retrieves'' a value from one of these containers, and in Python this is done using the \textbf{indexing operator} $\verb+[]+$ after a variable's name.  You likely recall that square brackets also define lists, however when square brackets occur immedietly after a variable name, they perform the indexing function instead.
+\subsubsection{String and List Indexing}
+For strings and lists, the number inside the square brackets refers to the position (also known as an index) of the element one wishes to retrieve.  However Python is zero-indexed, meaning the first element will always have index $0$, the second element will have index $1$, and so on.  One way to remember this is to think of the index as providing an ``offset'' from the start of the list or string.
+\begin{figure}[H]
+\begin{minted}{python}
+# String Indexing:
+# Python is 0 indexed ("H" is position 0), so count from there
+h = "Hello World"
+# Index the 4th element of h
+print(h[4])
+>>> 'o'
+\end{minted}
+\label{fig:string_indexing_python}
+\caption{String Indexing in Python}
+\end{figure}
+
+\begin{figure}[H]
+\begin{minted}{python}
+a = ["apple", "banana", "orange"]
+# Indexing the first element (index 0)
+print(a[0])
+>>> "apple"
+# Indexing the 2nd element (index 1)
+print(a[1])
+>>> "banana"
+# Indexing the 3rd element (index 2)
+print(a[2])
+>>> "orange"
+\end{minted}
+\label{fig:list_indexing_python}
+\caption{List Indexing in Python}
+\end{figure}
+
+\subsubsection{Dictionary Indexing}
+Accessing values inside of dictionaries also uses the indexing operator, however what goes in the square brackets \verb+[]+ is the dictionary's key.  If the key does not exist in the dictionary, the code will throw an error.
+\begin{figure}[H]
+\begin{minted}[breaklines]{python}
+majors = {"Tommy":"Gender Studies", "Jane":"Electrical Engineering", "Paris":"Data Science"}
+# Indexing into a dictionary by looking up the key
+majors["Paris"]
+>>> "Data Science
+# Trying to access a person not in the dictionary
+majors["Lorenzo"]
+>>> KeyError: 'Lorenzo'
+\end{minted}
+\label{fig:dictionary_indexing_python}
+\caption{Dictionary Indexing in Python}
+\end{figure}
+
+\subsection{Comparison Operations}
+\label{sec:comparison_in_python}
+In addition to arithmetic operations, Python has a collection of comparison operators used for determining the relationship of two values.  The comparison operators are described in Table \ref{tab:python_comparison_operators}, and each returns a Boolean value indicating whether the comparison results in \verb+True+ or \verb+False+.  Note that testing equality uses two equal signs \verb+==+ to avoid confusion with the assignment operator \verb+=+ discussed back in Section \ref{sec:python_variables}.  While comparisons are useful for performing tests and sorting lists, they are also heavily used when changing the order in which your code is run, which is discussed in Section \ref{sec:control_flow}.
+
+\begin{table}
+\centering
+\begin{tabular}{|l|l|l|l|} \hline
+\textbf{Operator} & \textbf{Symbol} & \textbf{Example} & \textbf{Result} \\ \hline
+Is Equal To & \verb_==_ & \verb_2 == 3_ & \verb+False+ \\ \hline
+Is Not Equal To & \verb_!=_ & \verb_2 == 3_ & \verb+True+ \\ \hline
+Is Greater Than & \verb+>+ & \verb+2 > 3+ & \verb+False+ \\ \hline
+Is Greater Than or Equal To & \verb+>=+ & \verb+2 >= 3+ & \verb+False+ \\ \hline
+Is Less Than & \verb+<+ & \verb+2 < 3+ & \verb+True+ \\ \hline
+Is Less Than or Equal To & \verb+<=+ & \verb+2 <= 3+ & True \\ \hline
+\end{tabular}
+\caption{Comparison Operators in Python}
+\label{tab:python_comparison_operators}
+\end{table}
+
+\subsection{Boolean Operations}
+Python also contains three Boolean operations that are used to combine and change Boolean values.  Each of the three Boolean operations return a single Boolean value.   The behavior of a Boolean operation can be described by a truth table, which is a way to look up what the truth value of the output is given the truth value of its input(s).  These operations are summarized in Table \ref{tab:python_boolean_operators}, and are described in more detail in the following sections.
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|l|l|l|} \hline
+\textbf{Operator} & \textbf{Description} & \textbf{Symbol} & \textbf{Example} & \textbf{Result} \\ \hline
+Logical Not & Flips the truth value & \verb_not_ & \verb_not True_ & \verb+False+ \\ \hline
+Logical And & Is only \verb+True+ if both inputs are \verb+True+, and is \verb+False+ otherwise & \verb_and_ & \verb_True and False_ & \verb+False+ \\ \hline
+Logical Or & Is only \verb+False+ if both inputs are \verb+False+, and is \verb+True+ otherwise & \verb+or+ & \verb+True or False+ & \verb+True+ \\ \hline
+\end{tabularx}
+\caption{Boolean Operators in Python}
+\label{tab:python_boolean_operators}
+\end{table}
+
+\subsubsection{Logical Not (Negation)}
+Logical Not, also called negation, flips the truth value of the boolean statement after it.  It is written with the Python keyword \verb+not+, and has the following truth table:
+ \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{A} & \textbf{not A} \\
+    \hline
+    \verb+True+ & \verb+False+ \\
+    \verb+False+ & \verb+True+\\
+    \hline
+    \end{tabular}
+    \caption{Truth Table for Negation}
+    \label{tab:truth_table_negation}
+\end{table}
+The following is an example of Logical Not in Python:
+\begin{minted}{python}
+print(not True)
+>>> False
+print(not False)
+>>> True
+\end{minted}
+
+\subsubsection{Logical And}
+\textbf{Logical And}, also known as conjunction, is a binary  operator, meaning it takes in two inputs instead of one.  Logical And returns \verb+True+ if and only if both inputs are \verb+True+, and returns \verb+False+ otherwise.  Think of a restaraunt where the menu says your burger comes with fries \emph{and} onion rings -- you'd be unhappy if they brought the burger out with no fries, or worse, no side at all.  Logical And has the following truth table:
+ \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{A} & \textbf{B}& \textbf{A and B} \\
+    \hline
+    \verb+True+ & \verb+True+ & \verb+True+ \\
+    \verb+True+ & \verb+False+ & \verb+False+\\
+    \verb+False+ & \verb+True+ & \verb+False+ \\
+    \verb+False+ & \verb+False+ & \verb+False+\\
+    \hline
+    \end{tabular}
+    \caption{Truth Table for Logical And}
+    \label{tab:truth_table_conjunction}
+\end{table}
+In Python, Logical And is denoted with the keyword \verb+and+, and as with all statements in Python, case matters!  The keyword \verb+and+ is placed between the two inputs, and as you can see from the truth table, the order of inputs does not matter.  The following is an example of Logical And in Python:
+\begin{minted}{python}
+print(True and True)
+>>> True
+print(True and False)
+>>> False
+\end{minted}
+
+\subsubsection{Logical Or}
+\textbf{Logical Or}, also known as disjunction, is also a binary  operator.  Logical Or evaluates to \verb+True+ if \emph{at least one} of the inputs are \verb+True+, and evaluates to \verb+False+ otherwise.  This means it only evaluates to \verb+False+ if \emph{both} inputs are \verb+False+.  
+
+Note that the logical use of the term \verb+or+ is different than the everyday usage of the term, which is more akin to logical exclusive or.  If a server at a restaraunt says ``your burger comes with fries \emph{or} onion rings'', both may not be an option (unless you are open to paying extra).  However with logical or, both inputs being \verb+True+ is totally fine.  Logical Or has the following truth table:
+ \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{A} & \textbf{B}& \textbf{A or B} \\
+    \hline
+    \verb+True+ & \verb+True+ & \verb+True+ \\
+    \verb+True+ & \verb+False+ & \verb+True+\\
+    \verb+False+ & \verb+True+ & \verb+True+ \\
+    \verb+False+ & \verb+False+ & \verb+False+\\
+    \hline
+    \end{tabular}
+    \caption{Truth Table for Logical Or}
+    \label{tab:truth_table_disjunction}
+\end{table}
+In Python, Logical Or is denoted with the keyword \verb+or+ placed in between two inputs.  As with Logical And, the order of inputs does not matter, which you can verify from the truth table.  The following is an example of Logical Or in Python:
+\begin{minted}{python}
+print(True or False)
+>>> True
+print(False or False)
+>>> False
+\end{minted}
+
+\section{Control Flow}
+\label{sec:control_flow}
+So far the code we have been writing in these examples have been executed line by line, one after the other.  One of the things that makes programming so powerful is that we can change the order in which code executes, meaning certain lines of code can be run in response to a user's input or the value of a variable.  Think of a video game where your character moves in response to moving an analog stick or jumps when you press a button - these are all examples of specific code only executing when a certain condition is met.  \textbf{Control Flow} refers to the order in which statements in a program are exectued, and can be changed are with conditional statements, loops, and functions.
+
+\subsection{Conditional Statements}
+\label{sec:conditional_statement}
+\textbf{Conditional statements}, also known as ``if''-statements, allow code to be run only if a certain condition is met.  Conditional statements are created by first writing the keyword \verb+if+, followed by a Boolean expression (meaning an expression that evaluates to either \verb+True+ or \verb+False+) followed by a colon \verb+:+ to denote the start of an indented block.  If the expression evaluates \verb+True+, then the indented code following the colon \verb+:+ will run.  If the expression evaluates to \verb+False+, then the indended code will \emph{not} run.  An example is shown below:
+
+\begin{minted}{python}
+age = 19
+if age < 18:
+    print("Not Legal")
+if age >= 18:
+    print("Legal")
+>>> "Legal"
+# If we changed age to 15, then the code would print "not legal"
+\end{minted}
+
+In the example above, we created two \verb+if+-statements to capture any possible value of the variable \verb+age+.  However we choose the second condition carefully so there was no overlap between the two \emph{and} there were no values of \verb+age+ where no code would run.  This secnario occurs so frequently that there is a special shortcut in Python for these cases: the \verb+else+ statement.
+\subsubsection{Else Statements}
+After any \verb+if+ statement, an \verb+else+ block can be added so code is run if the condition evaluates to \verb+False+ (recall that the code in an \verb+if+ block only runs if the condition is \verb+True+).  This makes it easy to catch any edge cases without.  An \verb+else+ block is denoted with the keyword \verb+else+, followed by a colon \verb+:+ to denote the start of an indented block and then the code to be run.  Else statements do not have a condition, as they use the condition from the previous \verb+if+ statement, and should have the same indentation as the assosiated \verb+if+ statement so the Python interpreter knows which condition it is assosiated with.  The following code repeats the example above, this time using \verb+else+ instead of another \verb+if+ statement:
+\begin{minted}{python}
+age = 19
+if age < 18:
+    print("Not Legal")
+else:
+    print("Legal")
+>>> "Legal"
+\end{minted}
+
+As with most statements in Python, conditional statements can be nested, meaning we can have a \verb+if+-block inside of an \verb+if+ or \verb+else+ block as needed (just be sure you add indentation for every block).  For instance, suppose we wanted to provide a different greeting depending on the language a user selects.  One way to do this check would be as follows:
+\begin{minted}{python}
+selected_lang = "English"
+if selected_lang == "English":
+    print("Hello")
+else:
+    if selected_lang == "Spanish":
+        print("Hola!")
+    else: 
+        if selected_lang == "French":
+            print("Bonjour")
+        else:
+            if selected_lang == "Chinese":
+                print("Ni Hao")
+            else:
+                if selected_lang == "Chexas":
+                    print("Ni Howdy")
+                else:
+                    print("Language Not supported")
+\end{minted}
+While all of the \verb+if+ statements could be written without their own \verb+else+ blocks, the benefit of the nested \verb+else+ blocks means the later conditions are not checked once a match is found.  However this can quickly get unwiedly with many different levels of indentation.  Luckily, Python provides a way of consolidating these multiple nested \verb+else+ statements via the else if, or \verb+elif+ block.
+\subsubsection{Elif (Else-If) Statements}
+In Python, an \verb+elif+ block acts as a nested \verb+else if+ statement for any previous \verb+if+ or \verb+elif+ statements, and should be placed at the same indentation level as the associated \verb+if+ statement you want it applied to.  This makes it really easy to have code for many different cases without an overwhelming amount of indentation.  The following lines of code rewrite the previous example using \verb+elif+:
+\begin{minted}{python}
+if selected_lang == "English":
+    print("Hello")
+elif selected_lang == "Spanish":
+    print("Hola!")
+elif selected_lang == "French":
+    print("Bonjour")
+elif selected_lang == "Chinese":
+    print("Ni Hao")
+elif selected_lang == "Chexas":
+    print("Ni Howdy")
+else:
+    print("Language Not supported")
+\end{minted}
+\subsection{Loops}
+\label{sec:python_loops}
+There are times you may want to repeat a specific section of code -- for instance you may want write a program that goes through a list of data points and prints each one out.  Rather than copy-and-pasting the same code for each data point, which would quickly get tedious, you can instead use a loop.
+\textbf{Loops} allow you to repeat a section of code over and over again a specific number of times or until a certain condition is met.  The two main types of loops used in Python are \verb+for+-loops and \verb+while+ loops.
+\subsubsection{For Loops}
+The \verb+for+-loop is the most common type of loop in Python, and runs the code inside of the loop for every item in a specified collection.  For instance, suppose we were creating a recipie for a list of five ingredients, and wanted to print the same instruction for each ingredient:
+\begin{figure}[H]
+\begin{minted}{python}
+print("Add sugar to the bowl and mix")
+print("Add butter to the bowl and mix")
+print("Add flour to the bowl and mix")
+print("Add salt to the bowl and mix")
+print("Add chocolate chips to the bowl and mix")
+\end{minted}
+\label{fig:code_that_should_be_a_loop}
+\caption{Repeated Code that Can Be Placed in a Loop}
+\end{figure}
+There is a lot of repeated code here, and while this may not be too bad with only 5 ingredients, we can imagine a much longer recipie where this code could quickly out of hand.  Furthermore, what if we wanted to change the word \verb+"bowl"+ to the word \verb+"pot"+ -- we would need to remember to change each line of code, making it easy to forget and make a mistake.  A much better solution is to use a \verb+for+ loop, where any of the code repeated for each item is placed inside the loop.  The same result as the 5 lines above can be obtained in the following 3 lines:
+\begin{figure}[H]
+\begin{minted}[breaklines, linenos]{python}
+ingredients = ["sugar", "butter", "flour", "salt", "chocolate"]
+for ingredient in ingredients:
+    print("Add " + ingredient + " to the bowl and mix")
+# Code to be run after the loop
+\end{minted}
+\label{fig:ingredients_for_loop}
+\caption{Rewriting the Code in Figure \ref{fig:code_that_should_be_a_loop} to use a for-loop}
+\end{figure}
+In line $1$ we created a list of all the ingredients, as \verb+for+-loops allow us to run code for every item in a list (\verb+for+ loops also allow code to be run for every item in a dictionary, every character in a string, and so on).  In line $2$, we used the keyword \verb+for+ to indicate we were starting a \verb+for+ loop, followed by the name of a \emph{new} variable that will take on the value of each item in the list.  We then use the keyword \verb+in+, which separates the new variable's name from the collection we are looping over, followed by the name of the collection itself (in our case, \verb+ingredients+).  The line ends with a colon \verb+:+ to indicate the start of an indented block.  All indented lines following the colon will be repeated for each item in the collection, until the end of the collection is reached.  At that point, the code will continue running line-by-line outside of the indented block.  In general, a \verb+for+-loop in Python has the anatomy shown in Figure \ref{fig:for_loop_anatomy}.
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](for_keyword) at (0, 0) {for\strut};
+    \node[above right=0.0cm and \nodeSpacing of for_keyword, anchor=north west, draw=orange, rounded corners, inner sep = \innerSepSize] (variable) {ingredient\strut};
+    \node[above right = 0.0cm and \nodeSpacing of variable, anchor=north west, draw=brown, rounded corners, inner sep =\innerSepSize] (in) {in\strut};
+    \node[above right=0.0cm and \nodeSpacing of in, anchor=north west, draw=Plum, rounded corners, inner sep=\innerSepSize] (iterator) {ingredients\strut};
+    \node[right=\nodeSpacing of iterator, anchor=west, draw=teal, rounded corners, inner sep=\innerSepSize] (colon) {:\strut};
+    
+    % The Loop body in the next line
+    \node[below right = \nodeSpacing and 0.15cm of for_keyword, anchor=north west, ForestGreen] (body_line1) {\# Code to loop over};
+    % 
+    \node[below left = 0.0cm and 0.0cm of body_line1, anchor=north west] (return_stmt) {print(ingredient)};
+    \footnotesize
+    % --- Arrows and Annotations ---
+    % 1. for keyword
+    \draw[<-, blue, thick] (for_keyword.west) -- ++(-0.3, +0.05) node[left, annotation, text width=2.9cm, draw] {\footnotesize The \textbf{for} keyword tells Python to start a loop};
+
+    % 2. New Variable Name
+    \draw[<-, orange, thick] (variable.north) -- ++(-1.5, 0.4) node[right=-1.2cm, above, annotation, text width=3.9cm, draw] {\footnotesize The \textbf{loop variable}, a new variable that takes on the value of each item in the collection};
+
+    % 3. in
+    \draw[<-, brown, thick] (in) -- ++(0.2, 1.1) node[right=.7cm, above, annotation, text width=5.0cm, draw] {\footnotesize The \textbf{in} keyword separates the loop variable from the collection to loop over};
+
+    % 4. Collection
+    \draw[<-, Plum, thick] (iterator) -- ++(0.9, 0.5) node[above, annotation, text width=3.5cm, draw] {\footnotesize The \textbf{collection} to loop over};
+
+    % 5. Colon
+    \draw[<-, teal, thick] (colon) -- ++(0.2, -.6) node[below, annotation, text width=3.0cm, draw] {\footnotesize The colon indicates the start of the loop body};
+
+    % 
+    % \draw[<-, teal, thick] (colon) -- ++(1.6, 0.3) node[right=.5cm, above, annotation, text width=3.5cm, draw] {\footnotesize The colon indicates the start of the loop body};
+
+    % 5. Function Body (Indented block)
+    % \coordinate (body_right) at ($(body_line1.east)!0.5!(return_stmt.east)$);
+    \draw[<-, purple, thick] (body_line1.south west) -- ++(-0.3, -.2) node[draw, left, annotation, text width=3.8cm] {\footnotesize The indented code block is the \textbf{loop body}, repeated for each item in the collection};
+
+    % 6. Return Statement
+    % \draw[<-, brown, thick] (return_stmt.east) -- ++(0.7, -0.15) node[right, annotation, draw, text width=4.7cm] {\footnotesize The \textbf{return} statement resumes execution where the function was called};
+\end{tikzpicture}
+\label{fig:for_loop_anatomy}
+\caption{Anatomy of a For Loop in Python}
+\end{figure}
+
+Python also includes an function called \verb+range()+ that creates a sequence of numbers making it easy to repeat a section of code a specified number of times.  The argument passed to the \verb+range+ function is an integer representing the number of times you want the code inside the loop to repeat.  Since Python is $0$-indexed, the loop variable will start with the value of $0$ and increment by $1$ until it reaches the value of the argument.  For instance, if you type \verb+range(5)+ in a \verb+for+ loop, the code inside will repeat $5$ times, with the loop variable taking the value $0$ all the way up to and including $4$.  It doesn't run with the value $5$, as  then it would run $6$ times, which is usually not what you want.  An example is shown below:
+\begin{minted}{python}
+for i in range(3):
+    # Need to cast the loop variable to a string so it can 
+    print("Bark " + str(i))
+# "Bark" will print 3 times, but you won't see "Bark 3"
+>>> "Bark 0"
+>>> "Bark 1"
+>>> "Bark 2"
+\end{minted}
+In general, \verb+range(n)+ will cause a loop to run $n$ times, from $0$ up to and including $n - 1$.
+
+An alternative way of writing the \verb+for+-loop for printing ingredients shown above is to use the \verb+range+ function to represent the \emph{index} of the list.  To do this, we will make use of the \verb+len()+ function, which returns the number of elements in a String or List\footnote{When applied to a Dictionary, len will return the number of key-value pairs.}.  
+
+\begin{figure}[H]
+\begin{minted}[breaklines]{python}
+ingredients = ["sugar", "butter", "flour", "salt", "chocolate"]
+# len(ingredients) returns 5, the number of elements in the list ingredients
+for idx in range(len(ingredients)):
+    # Can look up the value at each index using the indexing operator
+    print("Add " + ingredients[idx] + " to the bowl and mix")
+\end{minted}
+\caption{Rewriting the Code in Figure \ref{fig:ingredients_for_loop} to Loop Over an Index}
+\label{fig:ingredients_loop_index}
+\end{figure}
+
+Either method is fine -- while looping through each item directly may seem cleaner and more straightforward (and often is), there are times we want to know the index of a specific item in a list (for example, see Exercise \ref{ex:return_largest_index}).
+
+\subsubsection{Looping through a Dictionary}
+You can also loop through a dictionary, however when doing so, your loop variable will be assigned each \emph{key} in the dictionary.  To get the assosiated value for the given key, simply index the key into the dictionary as discussed in Section \ref{sec:indexing}.  The example below prints the name and score of each player stored in a dictionary representing a leaderboard -- to retrieve each players' score, we need to write \verb+score = leaderboard[player]+ since the loop variable \verb+player+ takes on the value of each key.  
+\begin{minted}{python}
+leaderboard = {"Edwin" : 12, "Winnie" : 96, "Paul" : 47}
+for player in leaderboard:
+    score = leaderboard[player]
+    print(player + " scored " + str(score) + " points!")
+>>> "Edwin scored 12 points!"
+>>> "Winnie scored 96 points!"
+>>> "Paul scored 47 points!"
+\end{minted}
+
+
+\subsubsection{While Loops}
+Python also includes another type of loop called the \verb+while+-loop.  The \verb+while+-loop will repeat the indented code over and over until a condition you specify is met, meaning it is effective for when you don't know ahead of time how many times you need to run a section of code.  However this means  \verb+while+ loops need to be carefully written to avoid your code getting stuck into an ``infinite loop,'' where it never exits.  
+
+The key part of a \verb+while+-loop is the \textbf{condition}, a Boolean expression that acts just like a conditional statement discussed in \ref{sec:conditional_statement}.  The condition is evaluated before the loop starts and after every loop iteration: as long as the condition evaluates to \verb+True+, the loop will run again from the start.  However, as soon as the condition evaluates to \verb+False+, the loop will exit.  Figure \ref{fig:while_loop_anatomy} shows the anatomy of a \verb+while+-loop in Python.
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](while_keyword) at (0, 0) {while\strut};
+    \node[above right=0.0cm and \nodeSpacing of while_keyword, anchor=north west, draw=orange, rounded corners, inner sep = \innerSepSize] (condition) {condition\strut};
+    \node[right=\nodeSpacing of condition, anchor=west, draw=teal, rounded corners, inner sep=\innerSepSize] (colon) {:\strut};
+    
+    % The Loop body in the next line
+    \node[below right = \nodeSpacing and 0.15cm of for_keyword, anchor=north west, ForestGreen] (body_line1) {\# Code to loop over};
+    % 
+    % \node[below left = 0.0cm and 0.0cm of body_line1, anchor=north west] (return_stmt) {\# Loop};
+    \footnotesize
+    % --- Arrows and Annotations ---
+    % 1. while keyword
+    \draw[<-, blue, thick] (while_keyword.west) -- ++(-1.8, +0.4) node[above, annotation, text width=2.3cm, draw] {\footnotesize The \textbf{while} keyword tells Python to start a loop};
+
+    % 2. Condition Name
+    \draw[<-, orange, thick] (condition.north) -- ++(0, 0.4) node[above, annotation, text width=4.8cm, draw] {\footnotesize The \textbf{condition} is a boolean expression that is checked each time the loop runs.};
+
+    % 3. Colon
+    \draw[<-, teal, thick] (colon) -- ++(0.5, 0.1) node[right, annotation, text width=3.0cm, draw] {\footnotesize The colon indicates the start of the loop body};
+
+    \draw[<-, purple, thick] (body_line1.west) -- ++(-0.5, -0.5) node[draw, left, annotation, text width=3.8cm] {\footnotesize The indented code block is the \textbf{loop body}.  This code will continue to be until the condition evaluates to \verb+False+.};
+
+\end{tikzpicture}
+\label{fig:while_loop_anatomy}
+\caption{Anatomy of a While Loop in Python}
+\end{figure}
+
+Since the condition is checked before the loop runs, it is possible for the loop body to \emph{not run at all}, so be careful initializing variables inside your loop.  Figure \ref{fig:while_loop_example} rewrites the ingredient example from Figure \ref{fig:ingredients_loop_index} to use a \verb+while+-loop.
+\begin{figure}[H]
+\begin{minted}[breaklines, linenos]{python}
+ingredients = ["sugar", "butter", "flour", "salt", "chocolate"]
+# Need to initiailze idx outside of the loop
+idx = 0
+while idx < len(ingredients):
+    print("Add " + ingredients[idx] + " to the bowl and mix")
+    idx = idx + 1
+\end{minted}
+\caption{Example of a while-loop in Python}
+\label{fig:while_loop_example}
+\end{figure}
+
+\subsubsection{Breaking a Loop}
+You can ``quit'' or stop executing a loop at any time by using what is called a \verb+break+ statement, which immedietly jumps out of whatever loop is currently running\footnote{If you have nested loops, meaning a loop running inside of another loop, the break statement will only jump out of the innermost loop that is running.}.  While you can use \verb+break+ statements in \verb+for+-loops, they are more commonly found in \verb+while+ loops.  For example, the following code would run forever except for the \verb+break+ statement found in line $7$.  
+\begin{minted}[linenos]{python}
+i = 0
+# Keep looping forever
+while True:
+    print(i)
+    i = i + 1
+    if i == 4:
+        break
+print("Loop Exited")
+>>> 0
+>>> 1
+>>> 2
+>>> 3
+>>> "Loop Exited"
+\end{minted}
+Most applications, including virtually all video games, include a similar structure to the above code: a \verb+while True+ loop is used to continue running the program while it is open, and a \verb+break+ statement is used to quit the program or game when the user is done.
+
+\subsection{Functions}
+\label{sec:python_functions}
+\subsubsection{What are Functions?}
+In Python, a \textbf{function} is a named self-contained block of code design to perform a certain task or set of tasks.  Functions are great when you want to repeat some code without having to copy and paste a bunch of code.  In fact, copy-and-pasting code is often frowned upon because it can lead to errors.  Functions can help tidy up your code and save you time.  We've already used built-in Python functions when writing \verb+print()+ and \verb+type+(), but we haven't created any from scratch yet.  This section will teach you to make your own functions.
+
+An anatomy of a Python function is shown in Figure \ref{fig:python_function_anatomy}.  To create a function, we write \verb+def+ followed by the name of the function, opening and closing parentheses, and then a colon \verb+:+ to denote the start of an indented block.  Inside the parentheses, one includes the \textbf{parameters} of the function (also called the function's \textbf{inputs} or \textbf{arguments}), separated by commas if there are more than one.  If a function has no parameters, still include the left and right parentheses but don't put anything between them.  The parameters of a function are variables that won't be assigned specific values until the function is called.
+
+You typically want your functions to be as self-contained as possible, so your parameters should include anything the function needs to carry out its task.  More will be said about this in Section \ref{sec:variable_scope}.  The \textbf{function body}, referring to the code performed by the function, is then indented so Python knows which code belongs to your function and which code doesn't.
+
+To \textbf{call} a function, which means to pass execution to the function's body at another point in your code, we simply write the function's name followed by opening and closing parentheses.  Be sure to pass any required parameters the function is expecting into the parentheses, or Python will throw a \verb+TypeError+.  Also, you must first define the function before calling it, meaning your function must appear with the \verb+def+ keyword along with it's body in an earlier line of code before you can run it.
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\innerSepSize{1.5pt}
+    \def\nodeSpacing{0.1cm}
+
+    % Define the Python function code using nodes
+    \node[draw=blue, rounded corners, inner sep=\innerSepSize](def_keyword) at (0, 0) {def\strut};
+    \node[draw=red, rounded corners, above right= 0.0cm and \nodeSpacing of def_keyword, anchor=north west, inner sep=\innerSepSize] (func_name) {function\_name\strut};
+    \node[draw=orange, rounded corners, above right= 0.0cm and \nodeSpacing of func_name, anchor=north west, inner sep=\innerSepSize] (params) {(params)\strut};
+    \node[draw=teal, rounded corners, right= \nodeSpacing of params, anchor=west, inner sep = \innerSepSize] (colon) {:\strut};
+    
+    % The function body in the next line
+    \node[draw=purple, rounded corners, below right = \nodeSpacing and 0.3cm of def_keyword, anchor=north west, inner sep=\innerSepSize] (body_line1) {result = params\strut};
+    \node[draw=brown, rounded corners, below left = \nodeSpacing and 0.0cm of body_line1, anchor=north west, inner sep=\innerSepSize] (return_stmt) {return result\strut};
+    \footnotesize
+    % --- Arrows and Annotations ---
+    % 1. def keyword
+    \draw[<-, blue, thick] (def_keyword.west) -- ++(-0.8, +0.4) node[above, annotation, text width=3.8cm, draw] {\footnotesize The \textbf{def} keyword tells Python you are defining a function};
+
+    % 2. Function Name
+    \draw[<-, red, thick] (func_name.north) -- ++(0.95, 0.6) node[above, draw, annotation, text width=2.8cm] {\footnotesize The function's \textbf{name}};
+
+    % 3. Parameters
+    \draw[<-, orange, thick] (params.north) -- ++(1.7, 0.2) node[right=0.9cm, above, annotation, text width=3.8cm, draw] {\footnotesize The \textbf{parameters} or \textbf{inputs} are placed inside parentheses.};
+
+    % 4. Colon
+    \draw[<-, teal, thick] (colon) -- ++(0.5, -0.2) node[right, annotation, text width=3.3cm, draw] {\footnotesize The colon \textbf{:} indicates the start of the function body};
+
+    % 5. Function Body (Indented block)
+    % \coordinate (body_right) at ($(body_line1.east)!0.5!(return_stmt.east)$);
+    \draw[<-, purple, thick] (body_line1.west) -- ++(-0.3, -0.1) node[draw, below left, annotation, text width=3.2cm] {\footnotesize The \textbf{function body} is the indented code block};
+
+    % 6. Return Statement
+    \draw[<-, brown, thick] (return_stmt.east) -- ++(0.4, 0) node[right, annotation, draw, text width=4.9cm] {\footnotesize The \textbf{return} statement passes execution back where the function was called};
+\end{tikzpicture}
+\label{fig:python_function_anatomy}
+\caption{Anatomy of a Python Function}
+\end{figure}
+
+The lines of code used in the ``mind reading'' program in Section \ref{sec:mind_reading_program} are a great candidate for a function, as we may want to try those steps out with different values for \verb+my_num+.  The following code shows the ``mind reading program'' found in Figure \ref{fig:mind_reading_program} wrapped in a function:
+
+\begin{minted}[linenos]{python}
+# Defining the function
+def read_mind(num):
+    tot = num * 2
+    tot = tot + 10
+    tot = tot / 2
+    final_res = tot - num
+    print(final_res)
+# Calling the function
+read_mind(7)
+>>> 5.0
+read_mind(10)
+>>> 5.0
+\end{minted}
+\subsubsection{Return Values}
+In the above code, our function simply \verb+print+ed the final result.  However we often want to pass a value back from the function so we can do something else with it, and this is what a \verb+return+ statement is for.  
+While you can simply write \verb+return+ at the end of your function to resume execution where the function was called, it is more common to \verb+return+ a specific value.  To do this, simply type the name of the desired variable to pass back after the \verb+return+ keyword.\footnote{If you do not include the return, the function will automatically return when it reaches the end of the indented block, however no values will be passed back}
+
+You may be wondering why we can't simply access the value \verb+final_res+ after we call the fuunction in line $7$.  This has to do with something called \emph{variable scope}.  While more will be said about variable scope in Section \ref{sec:variable_scope}, for now think of any variables defined inside of a function as being deleted after the function \verb+return+s. Thus, if we want to use a value created inside of the function in another part of our code (in our example, \verb+final_res+), we need to pass it back from the function using the \verb+return+ keyword, as illustrated in Figure \ref{fig:mind_reading_function}.
+
+\begin{figure}[H]
+\begin{minted}[breaklines]{python}
+def read_mind(num):
+    tot = num * 2
+    tot = tot + 10
+    tot = tot / 2
+    final_res = tot - num
+    return final_res
+# Call the function, and store final_res' value into a variable named res1
+res1 = read_mind(7)
+print(res1)
+>>> 5.0
+# Call the function, and store final_res' value into a variable named res2
+res2 = read_mind(10)
+print(res2)
+>>> 5.0
+\end{minted}
+\label{fig:mind_reading_function}
+\caption{``Mind Reading'' Function}
+\end{figure}
+\subsubsection{Functions with Multiple Parameters}
+Functions can accept more than one parameter, and can return pretty much any data type.  When calling a function with multiple parameters, be sure the \emph{order} of values you are passing to the function matches the order of parameter variables, so the values match up.  For example, the following function takes in two parameters: \verb+sender+ and \verb+message+.  When it is called in line $4$, the variable \verb+sender+ gets assigned \verb+"Alice"+ and \verb+message+ gets assigned \verb+"Hello"+. 
+\begin{minted}[breaklines, linenos]{python}
+def print_message(sender, message):
+    print(sender + " says: " + message + "!")
+    return
+print_message("Alice", "Hello")
+>>> "Alice says: Hello!"
+\end{minted}
+If we switched the order of parameters, we would instead see:
+\begin{minted}{python}
+print_message("Hello", "Alice")
+>>> "Hello says: Alice!"
+\end{minted}
+
+\begin{comment}The following code accepts two numbers, \verb+print+s out which one is the largest, and returns \verb+True+ if the first number is larger than the second.  In Line $8$, \verb+num1+ is assigned the value $3$ while \verb+num2+ is assigned the value $5$.  In Line $10$, \verb+num1+ is assigned the value $5$ while \verb+num2+ is assigned the value $3$.
+
+\begin{minted}[linenos]{python}
+def which_larger(num1, num2):
+    if num1 > num2:
+        print(str(num1) + " > " + str(num2))
+        return True
+    else:
+        print(str(num1) + " <= " + str(num2))
+        return False
+which_larger(3, 5)
+>>> "3 <= 5"
+which_larger(5, 3)
+>>> "5 > 3"
+\end{minted}
+\end{comment}
+
+\subsubsection{Named Arguments}
+Remembering the order of parameters can be difficult, especially for functions that have a lot of them!  Luckily Python supports \textbf{named arguments}, which allows you to specify a function's arguments \emph{by parameter name directly} rather than by order.  To use named arguments, write the parameter name, followed by an equals sign \verb+=+, followed by the value you want to store when calling the function (note the similarity to assigning variables).  When using named parameters, you no longer have to worry about the order of your parameters.
+
+For example suppose we forgot what order the values should be entered in when calling \verb+print_message+, but knew the name of each parameter.  Using named parameters, we can use any order we like:
+\begin{minted}{python}
+# Provide the name of each parameter, followed by an equals sign
+print_message(message="Hello", name="Alice")
+>>> "Alice says: Hello!"
+# We get the desired result even with the parameters "backwards"!
+\end{minted}
+Named parameters can help you avoid errors in your code, especially if you go back and change a function's parameters.  If you are using named parameters, you will immedeitely get an error if you try to use a name not found in the function's definition (the line of code that starts with \verb+def+) or if you fail to specify the name of a required parameter.  Using named parameters also makes your code more readable, as you can easily see the mapping between the function's parameters and the values or variables you are storing with each when calling the function.  While you don't need to use named parameters for every function, we recommended using them whenever you call a function with a long list of parameters that don't have a natural order.
+\subsubsection{Default Arguments}
+Python functions also supports \textbf{Default Arguments}, which are values an argument (i.e. parameter) will automatically take if a value isn't specified when the function is called.  This means default values must be specified in the function's \emph{definition} (the line with \verb+def+ and the function's name) since Python needs to store this value ahead of time.  Using default arguments means certain parameters become optional to specify when calling a function, because a value has technically already been provided.
+
+The code below specifies a default parameter for the variable \verb+print_message+ function.  Notice how when passing in a value in line 8, the default value \verb+"Nothing"+ gets overriden:
+
+\begin{minted}[breaklines, linenos]{python}
+def print_message(sender, message="Nothing"):
+    print(sender + " says: " + message + "!")
+    return
+# Not specifying message uses the default value
+print_message("Alice")
+>>> "Alice says: Nothing!"
+# Specifying the 2nd parameter
+print_message("Alice", "Hello")
+>>> "Alice says: Hello!"
+\end{minted}
+
+One of the great things about default arguments, especially when combined with named arguments is they allow your functions to be more flexible without always making them more difficult to call.  Rather than having to fill in a value for every argument, you can simply specify the ones you want to change, and the rest can be left alone.  For instance, take a look at the documentation for Pandas' \verb+read_csv()+ function, which we will make use of in Chapter \ref{ch:tabular_data}: \url{pandas.pydata.org/docs/reference/api/pandas.read_csv.html}.  It may look overwhelming, as this function has \emph{dozens} of parameters, however note that all but the first parameter have default values.  This means only \emph{one} parameter is required to call the function.  Furthermore, even if we wanted to change some of the other optional parameters, we do not have to specify the others.  The authors of this book couldn't explain what half of the parameters for \verb+read_csv()+ even do, yet we can still use the function for its intended purpose.  The moral of the story is if you're presented with documentation for a function that has tons of parameters, start by looking at the required ones, as many times optional parametes cover very specific edge cases you may not be interested in.
+
+\section{Python Packages}
+\label{sec:python_packages}
+\subsection{What is a Python Package?}
+Anaconda (See Section \ref{sec:anaconda}) includes many useful Python packages that are useful for data science.  A \textbf{Python package} is a collection of Python code you can import and use in your own projects.  Python packages typically include new data types and functions for various tasks, and throughout this book there are a few packages we will make heavy use of.
+
+One key feature of computer programming is a term called \emph{abstraction}, which is a fancy word that simply means removing details.  We've already seen abstraction when creating functions: once we write a function to perform a specific task, we can call it in different places in our code without having to consider the exact details as to \emph{how} it performs that ask.  Similarly, importing an existing Python package to perform a specific task, such as graphing or doing math, abstracts away the details of how these functions are written.  Table \ref{tab:popular_python_packages} lists several commonly-used Python packages for data science, many of which will be used throughout this book.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|l|l|l|X|}
+\hline
+\textbf{Package Name} & \textbf{Python Name} & \textbf{Alias}& \textbf{What it's used for} \\
+\hline
+Math & \verb+math+ & N/A & Math operations like squareroots and logarithms \\ \hline
+MatPlotLib & \verb+matplotlib.pyplot+ & \verb+plt+ & Plotting and graphing data \\ \hline
+NumPy & \verb+numpy+ & \verb+np+ & Scientific calculations; math with vectors and matrices \\ \hline
+Pandas & \verb+pandas+ & \verb+pd+ & Databases; working with tabular data (See Chapter \ref{ch:tabular_data}) \\ \hline
+PyTorch & \verb+pytorch+ & \verb+pt+ & Neural ntworks (generative models, LLMs) \\ \hline
+Scikit Learn & \verb+sklearn+ & N/A & Machine Learning \\ \hline
+\end{tabularx}
+\caption{Popular Python Packages for Data Science}
+\label{tab:popular_python_packages}
+\normalsize
+\end{table}
+
+\subsection{Using Python Packages}
+\label{sec:using_python_packages}
+To use a Python package, you first need to install it on your computer so Python can access it.  The easiest way to do this is with a \textbf{package manager} such as Anaconda or pip.  To install a package using Anaconda, open Anaconda Prompt on Windows or Terminal on Mac, and type the command:
+\begin{minted}{shell}
+conda install <PACKAGE_NAME>
+\end{minted}
+Where \verb+<PACKAGE_NAME>+ is the name of the package you would like to install, such as \verb+numpy+.
+
+Once the package is installed, you need to \verb+import+ it into your Python script to be able to use it.  This can be done by writing the following code, typically placed at the top of your \verb+.py+ file or the first cell in a \verb+ipynb+ file.
+\begin{minted}{python}
+import <PACKAGE_NAME>
+\end{minted}
+You can then access the package's functions by using the package's name and then the period \verb+.+ to access its functions and data types.  For instance, to create a Numpy Array (a data type included with the \verb+numpy+ package), you can write the following code
+\begin{minted}{python}
+# Import statement
+import numpy
+# Use the . to access functions in the numpy package 
+# Need to pass some parameter to this function
+a = numpy.array(3)
+\end{minted}
+\subsection{Package Aliases}
+One thing you will quickly learn about computer programmers is that they are typically lazy people; perhaps you, as the reader can relate (in which case you may be well on your way to being a great programmer).  Abstraction is simply one way programmers can be lazy: they can write a function once, and call it in multiple places without having to do extra work or writing the same solution again and again.  Similarly, programmers often prefer to type as few repeated characters as possible.  Python enables this by allowing you to import a package with an \emph{alias}, which is usually chosen to be a shorter name than the package's name.  The previous code can be rewritten as follows:
+\begin{minted}{python}
+import numpy as np
+a = np.array(3)
+\end{minted}
+
+\begin{figure}
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    % Import
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](import) at (0, 0) {import\strut};
+    % Package Name
+    \node[above right=0.0cm and \nodeSpacing of import, anchor=north west, draw=teal, rounded corners, inner sep=\innerSepSize] (packageName) {package\_name\strut};
+    % As
+    \node[above right=0.0cm and \nodeSpacing of packageName, anchor=north west, draw=brown, rounded corners, inner sep = \innerSepSize] (as) {as\strut};
+    % Alias
+    \node[above right=0.0cm and \nodeSpacing of as, anchor=north west, draw=purple, rounded corners, inner sep = \innerSepSize] (alias) {alias\strut};
+
+    % --- Arrows and Annotations ---
+    % 1. import keyword
+    \draw[<-, blue, thick] (import.north) -- ++(-0.2, +0.2) node[left=0.7cm, above, annotation, text width=4.4cm, draw] {\footnotesize The \textbf{import} keyword specifies you are adding a Python package};
+    % 2. Assignment operator
+    \draw[<-, teal, thick] (packageName.south) -- ++(-0.15, -0.2) node[right=-0.3cm, below, annotation, text width=2.3cm, draw] {\footnotesize The \textbf{name} of the package to import};
+
+    % 3. As
+    \draw[<-, brown, thick] (as) -- ++(0.2, 0.5) node[right=0.0cm, above, annotation, text width=3.2cm, draw] {\footnotesize The \textbf{as} keyword specifies you'll be using an alias};
+
+    % % 4. Alias
+    \draw[<-, purple, thick] (alias) -- ++(0.8, -0.5) node[below, annotation, text width=2.7cm, draw] {\footnotesize The \textbf{alias} you'll refer to the package with};
+\end{tikzpicture}
+\label{fig:python_import_alias}
+\caption{Anatomy of an Alias in Python}
+\end{figure}
+This may not seem like a huge savings (it is only 3 characters), but over thousands of lines of code it can add up!  Popular aliases for the Python packages found in Table \ref{tab:popular_python_packages} can be found in the third column.
+% \subsection{Numpy Arrays}
+% \label{sec:numpy_array}
+
+\section{Indermediate Python}
+\subsection{Classes and Object Oriented Programming}
+Python is what programmers call an \textbf{Object-Oriented} programming language, meaning you can create your own data types.  These custom data types are specified by a \textbf{class}, and instantiations of a class are called \textbf{objects}.  Think of houses: the blueprint is like a class and the objects are like individual houses built according to that blueprint.  Everything in Python, including all the data types we talked about in Section \ref{sec:python_data_types}, are objects.
+
+The benefit of using objects is they combine both raw data, in the form of what are called \textbf{attributes}, with how data types interact with one another, via what are called \textbf{methods}.  Don't get intimidated by these words, as we've already used both!  We've used attributes when, for instance, we indexed into a list to ``grab'' the data inside.  You can think of a list's individual elements as attributes (raw data) belonging to each \verb+list+ object.  The \verb+list+ class specifies how we, as the programmer, can do this.
+
+We've also used methods, such as when we wrote \verb+.append()+ on an existing list.  Methods are simply functions that are called \emph{on} objects directly, rather than ``out of the blue,'' such as with functions like \verb+print()+ and \verb+type()+.  An object's attributes and methods are typically accessed with a period \verb+.+ after the object's name.
+
+One helpful way to summarize attributes and methods to think of attributes as \emph{variables} that live  an object, while methods are \emph{functions} that live inside an object.  The anatomy of accessing or retrieving an object's attribute is shown in Figure \ref{fig:python_access_attribute}, while the anatomy of a method call is shown in Figure \ref{fig:python_method_call}.
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    % Object Name
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](objectName) at (0, 0) {object\_name\strut};
+    % Dot
+    \node[above right=0.0cm and \nodeSpacing of objectName, anchor=north west, draw=teal, rounded corners, inner sep=\innerSepSize] (dot) {.\strut};
+    % Method Name
+    \node[above right=0.0cm and \nodeSpacing of dot, anchor=north west, draw=brown, rounded corners, inner sep = \innerSepSize] (attributeName) {attribute\_name\strut};
+
+    % --- Arrows and Annotations ---
+    % 1. Object
+    \draw[<-, blue, thick] (objectName.north) -- ++(-0.2, +0.2) node[left=0.7cm, above, annotation, text width=4.5cm, draw] {\footnotesize The name of the \textbf{object} whose attribute you wish to access};
+    % 2. Dot
+    \draw[<-, teal, thick] (dot.south) -- ++(-0.2, -0.25) node[right=0cm, below, annotation, text width=6.1cm, draw] {\footnotesize The \textbf{period} after an object's name specifies you are accessing one of its methods or attributes};
+
+    % 3. MethodName
+    \draw[<-, brown, thick] (attributeName.north) -- ++(0.2, 0.2) node[right=0.5cm, above, annotation, text width=3.5cm, draw] {\footnotesize The name of the \textbf{attribute} you wish to access};
+
+\end{tikzpicture}
+\label{fig:python_access_attribute}
+\caption{Accessing an Object's Attribute in Python}
+\end{figure}
+
+\begin{figure}[H]
+\begin{tikzpicture}[
+    >=Stealth, % Use Stealth arrows
+    every node/.style={font=\ttfamily}, % Use monospaced font for code
+    node distance=0cm,
+    annotation/.style={align=left, font=\sffamily\small, text width=3cm} % Style for the labels
+    ]
+    \def\nodeSpacing{0.1cm}
+    \def\innerSepSize{2pt}
+    % Define the Python function code using nodes
+    % Object Name
+    \node[anchor=north west, draw=blue, rounded corners, inner sep=2pt](objectName) at (0, 0) {object\_name\strut};
+    % Dot
+    \node[above right=0.0cm and \nodeSpacing of objectName, anchor=north west, draw=teal, rounded corners, inner sep=\innerSepSize] (dot) {.\strut};
+    % Method Name
+    \node[above right=0.0cm and \nodeSpacing of dot, anchor=north west, draw=brown, rounded corners, inner sep = \innerSepSize] (methodName) {method\_name\strut};
+    % Params
+    \node[above right=0.0cm and \nodeSpacing of methodName, anchor=north west, draw=purple, rounded corners, inner sep = \innerSepSize] (params) {(params)\strut};
+
+    % --- Arrows and Annotations ---
+    % 1. Object
+    \draw[<-, blue, thick] (objectName.north) -- ++(-0.5, +0.2) node[left=0.7cm, above, annotation, text width=4cm, draw] {\footnotesize The name of the \textbf{object} you are calling the method on};
+    % 2. Dot
+    \draw[<-, teal, thick] (dot.south) -- ++(-0.2, -0.2) node[right=-1.5cm, below, annotation, text width=6.1cm, draw] {\footnotesize The \textbf{period} after an object's name specifies you are accessing one of its methods or attributes};
+
+    % 3. MethodName
+    \draw[<-, brown, thick] (methodName.north) -- ++(0.2, 0.2) node[right=0.5cm, above, annotation, text width=3.2cm, draw] {\footnotesize The name of the \textbf{method} you wish to call};
+
+    % % 4. Params
+    \draw[<-, purple, thick] (params.south) -- ++(0.1, -0.2) node[below, annotation, text width=2.7cm, draw] {\footnotesize The \textbf{parameters} to pass to the method};
+\end{tikzpicture}
+\label{fig:python_method_call}
+\caption{Calling an Object's Method in Python}
+\end{figure}
+While this book does not cover creating your own data types in Python, chances are you will come to a situation where you will want to make your own.  After all, data scientists work with data, so it makes sense we would want to create our own data types to make our job of analysis and exploration easier.  With that said, we will be using a lot of existing attributes and methods throughout this book, so it is important to know what they are.
+\subsection{Objects and References}
+\label{sec:objects_and_references}
+\subsubsection{Variables are References}
+The distinction between objects and references is probably the most common point of confusion for beginning (and sometimes even more experienced) Python programmers. The key to understanding this distinction is to recall that variables are a \textbf{reference} (meaning they refer \emph{to}) some object in your computer's memory.  In other words, \emph{objects/values are \textbf{not} stored ``inside'' variables}.  Think of variables like a person's name: the name \emph{refers to} a person; the person does not live ``inside'' of their name.  The code examples in Figure \ref{fig:passing_object_int} and Figure \ref{fig:passing_object_list} illustrate the importance of understanding this distinction. 
+
+In Figure \ref{fig:passing_object_int}, the variable \verb+my_num+ refers to the integer $4$, which is an object.  It is this \emph{value} $4$ that is passed to the function \verb+add_one_to_num+, where the parameter \verb+num+ is assigned this value of $4$.  However Line 3 reassigns the variable \verb+num+ so it refers to \verb_4+1_ or \verb+5+.  Note here that \emph{what the variable refers to} has changed, but the underlying integer $4$ remains the same.  Integers do not change value.
+\begin{figure}[H]
+\begin{minted}[linenos]{python}
+# A function that adds 1 to a number
+def add_one_to_num(num):
+    num = num + 1
+    return 
+my_num = 4
+add_one_to_num(my_num)
+# my_num still refers to the integer 4
+print(my_num)
+>>> 4
+\end{minted}
+\label{fig:passing_object_int}
+\cprotect \caption{The integer $4$ is the \emph{object} passed into \verb+add_one_to_num+.}
+\end{figure}
+
+In Figure \ref{fig:passing_object_list}, however, things are different.  In Line $5$, a list is created in memory, and the variable \verb+my_lst+ is assigned so it \emph{refers to} this new list object.  When the function \verb+add_one_to_list+ is called, it is this list object that is passed into the function.  Thus the variable \verb+lst+ refers to that same list.  In Line $3$, the \emph{underlying list is modified}, so it now contains \verb+[2, 4, 6, 1]+.  When we print \verb+my_list+ on line $7$, we see it still points to the same object in memory, which was changed inside of the function.
+
+\begin{figure}[H]
+\begin{minted}[linenos]{python}
+# A function that appends 1 to a list
+def add_one_to_list(lst):
+    lst.append(1)
+    return
+my_lst = [2, 4, 6]
+add_one_to_list(my_lst)
+print(my_lst)
+>>> [2, 4, 6, 1]
+\end{minted}
+\label{fig:passing_object_list}
+\cprotect \caption{The list [2, 4, 6] is the object \emph{object} is passed into \verb+add_one_to_num+.  This list is modified inside the function.  The variable \verb+my_lst+ is a \emph{reference} to the underlying list.}
+\end{figure}
+
+\subsubsection{Mutable vs Immutable Types}
+This issue really only comes up with what are called \textbf{mutable types}, which are data types whose values can change, like lists or dictionaries.  When using \textbf{immutable types} like integers or strings, you don't have to worry about your variables appearing to ``change value.''  It is for this reason that dictionary \emph{keys} can only be immutable types - you don't want the address of values in your dictionary to change as your code is running\footnote{A dictionary's \emph{values} can be mutable or immutable. 
+%  If you need a dictionary's key to be sequence of items, you can use a \emph{tuple}, which is basically the same as a list but is immutable, meaning there aren't methods like \emph{append} for tuples.  A tuple is defined using parentheses instead of square brackets, with items separated by commas.
+}.  
+
+
+If you are confused, don't worry!  It may take some time and practice to understand what is really going on here.  The best way to clear up any confusion is to write some code for yourself and see what happens.  In the meantime, the following tips should help:
+\begin{itemize}
+    \item When possible, your functions should \emph{not} modify objects passed in as parameters.  They can (and often will) modify objects created inside the function.
+    \item Be aware of which methods \emph{mutate} (meaning change) objects.  When possible, prefer methods instead return a new copy of data rather than change it (we will see examples of this in future chapters)
+    \item The assignment operator \verb+=+ is ``safe'', it changes what variables refer to but does not change objects.
+    \item You can use the \verb+deepcopy()+ function from the \verb+copy+ module to create copies of an object that can be changed without affecting the rest of your program
+\end{itemize}
+
+\subsection{Variable Scope}
+\label{sec:variable_scope}
+\textbf{Variable Scope} refers to where a variable can be accessed.  Whenever you define a variable outside of a function or class, the variable has what is called global scope.  \textbf{Global Scope} means the variable can be accessed anywhere in your code, including inside functions (assuming the variable has been defined before the function runs).  A variable with global scope is called a \textbf{global variable}.  The example below shows how global variables can be accessed in different code blocks:
+
+\begin{minted}{python}
+def my_func():
+    # var_inside_func is a local variabe
+    var_inside_func = 6
+    # Usually a bad idea to do this
+    print(var_outside_func)
+
+# var_outside_func is a global variable
+var_outside_func = 4
+my_func()
+>>> 4
+\end{minted}
+Accessing global variables inside of functions is usually frowned upon because it often leads to bugs in your code and can slow it down.  If you need access to an object within a function, you should instead pass that object in as a parameter.  Regardless, there may be times you need to access global variables within functions or classes for one reason or another.  One example are constants, which are variables that aren't (or shouldn't be) reassigned as your code is executing, like the number \verb+pi+.
+
+When a variable is assigned inside of a class or function, that variable has what is called \textbf{local scope}, which means it can only be accessed from within that function or class.  If you try to access a \textbf{local variable}, which is a variable that has local scope, outside of the function or class where it is defined, Python will throw a \verb+NameError+:
+\begin{minted}{python}
+my_func()
+# Can't access local function variables outside of a function 
+print(var_inside_func)
+>>> NameError: name 'var_inside_func' is not defined
+\end{minted}
+
+The parameters of a function have local scope too, and one of the benefits of this is you don't have to worry about Python mixing up your global variables and variables in functions.  The following code defines a global variable \verb+my_num+, which is unaffected when the function \verb+add_one+ defines its own local variable with the same name.  
+
+\begin{minted}[linenos, breaklines]{python}
+def add_one(my_num):
+    # my_num is a local variable, and has nothing to do with the global variable with the same name
+    my_num = my_num + 1
+    return
+# my_num here is a global variable
+my_num = 6
+add_one(my_num)
+print(my_num)
+>>> 6
+\end{minted}
+
+In line $7$, the function's local variable \verb+my_num+ is assigned so it refers to the \emph{object} that the global variable \verb+my_num+ refers to: the integer \verb+6+.  What this example shows is function parameter names are \emph{independent of} variable names in the rest of your code.  This means you do not need to worry about Python getting confused about two variables that have the same name, as long as the scope of each is different.  It also means you can have several functions with the same argument name; the local variables in each function are independent of the others thanks to variable scope.
+
+\section{Exercises}
+\begin{enumerate}
+    \item (Easy) What is the data type of the following values:
+    \item 
+    \begin{itemize}
+    \item \verb+4.2+
+    \item \verb+'Bananas'+
+    \item \verb+-78+
+    \end{itemize}
+\item (Medium) What Python data type might you use to represent each of the following:
+\begin{itemize}
+    \item Players on a football team
+    \item The favorite color of each student in the class
+    \item Whether a number is greater than 100
+    \item Your Venmo balance
+    \item The number of likes on your viral TikTok dance
+\end{itemize}
+\item (Medium) Given a list stored in the value \verb+lst+, what does the value \verb+lst[len(lst)]+ return (feel free to try it out in Python)?  Why does it do this?
+\item (Easy) Given a list stored in the value \verb+lst+, explain what the value \newline \verb+lst[len(lst) - 1]+ represents in words?
+\item (Hard) Joey was trying to test out the previous exercise, but accidentally wrote \verb+lst[len(lst - 1)]+ instead?  What will Python output in response to this statement?
+\item (Medium) Create a boolean expression in Python that evaluates the Logical Exclusive Or (Xor) function, meaning it evaluates to \verb+True+ if and only if one of the inputs are true.
+\item (Medium) Write a function that loops through a list of numbers and returns the largest number in the list.
+\item (Hard)\label{ex:return_largest_index} Write a function that loops through a list of numbers and returns the \emph{index} of the largest number in the list.
+\item (Medium) \label{ex:or_broken} Oh no!  There is a bug in Python where the \verb+or+ operator no longer works.  Can you create a boolean expression that has the same truth table as \verb+and+ (See Table \ref{tab:truth_table_conjunction}) using only \verb+not+'s and \verb+or+'s?  If so, write it in Python and verify it matches the truth table for all four inputs.  If not, explain why it cannot be done.
+\item (Medium) We fixed the Python bug in Exercise \ref{ex:or_broken}, but broke the \verb+and+ operator in the process.  Can you create a boolean expression that has the same truth table as \verb+or+ (See Table \ref{tab:truth_table_disjunction}) using only \verb+not+'s and \verb+and+'s?  If so, write it in Python and verify it matches the truth table for all four inputs.  If not, explain why it cannot be done.
+\item (Medium) Write the output of the code in Figure \ref{fig:while_loop_example} if lines $5$ and $6$ switched places.
+\item (Hard) Suppose you want to create a collection of key-value pairs, but you can't use a dictionary.  What data type might you use, and how would you organize this data type to preserve an assosiation of keys and values?
+\item (Hard) \label{ex:dictionary_order}In Python 3.6 and prior, Dictionaries did not have a specific order.  Suppose you wanted to create a dictionary that did have an order (for instance, suppose you wanted to keep track of runners in a track race: the keys of a dictionary to be runner's names, and you wanted to keep track of both the runner's times and how they placed).  How would you implement this in a dictionary where  key-value pairs are unordered?
+\item (Medium) Dictionaries, Srings, and Lists all support indexing, but only Strings and Lists support slicing.  Why might this be?
+\item (Easy) Write a function verb+find\_sum(lst)+ that takes in a list of numbers in \verb+lst+ and returns the sum of the numbers inside.  Do not use the built-in Python function \verb+sum+.
+\item (East) Write a function \verb+find\_average(lst)+ that takes in a list of numbers in \verb+lst+ and returns the average (mean) of the numbers inside.
+\end{enumerate}

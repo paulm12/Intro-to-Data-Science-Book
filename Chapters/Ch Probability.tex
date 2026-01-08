@@ -1,0 +1,28 @@
+\chapter{Probability}
+\label{ch:probability}
+
+\section{What is Probability?}
+The Philosopher Brertrand Russell once remarked ``Probability is the most important concept in modern science, especially as nobody has the slightest notion what it means \citep{bell_development_mathematics}.''  While people have been using probability (and gambling) for thousands of years, exactly \emph{what} probability refers to (if it refers to anything at all\footnote{The Italian statistician Bruno de Finetti's began his treatise on probability by writing ``Probability does not exist'' \citep{definetti_theory_of_probability}}) remains debated.
+
+This book proceeds with the following definition of probability: \emph{probability refers to one's degree of confidence that something is true}.  This is called the Bayesian interpretation of probability, and one of its benefits is it casts probability an extension of classical, Boolean logic that supports uncertainty.  In other words, the Bayesian interpretation of probability allows us to reason about and make logical decisions when we lack full knowledge of everything going on.  It also means probability is \emph{subjective} to a large degree, meaning it can differ from person-to-person (though there are objective ways of updating one's beliefs in response to new information, which we will discuss in Section \ref{sec:bayes_theorem}).  Since one's uncertainty is subjective, this tracks with the intended purpose of the Bayesian view.  
+
+Consider the following example: suppose a fair six-sided die is rolled, but the result is hidden from you.  You are asked what the \emph{probability} of the roll being a 2 is.  You may respond with probability 1/6, as there are six faces the die \emph{could have} landed on, and you don't have a reason to prefer one side over the other.  Suppose someone peeks at what the die is, and tells you the number on the die is even.  You may then update your belief and say the probability the roll is a 2 is 1/3.  Suppose you then look at the die and how it was rolled.  If it really is a 2, you'll update your belief to 1 (corresponding to full confidence in the roll being a 2).  If it ends up being a 4, you'll update your belief to 0 (corresponding to full confidence that the roll is \emph{not} a 2).  
+
+Notice how the roll of the die stayed the same in each of these situations -- what changed was your \emph{information}, and with new information, you (hopefully) updated your beliefs.  Furthermore, notice that probability reduces to Boolean Values where 1 corresponds to \verb+True+ and 0 corresponds to \verb+False+ (discussed in Section \ref{sec:python_data_types}) when you have full confidence in your belief about the roll being \verb+True+ or \verb+False+.  These are just a few of the benefits of the Bayesian view of probability we will be using throughout this book.
+
+In Chapter \ref{ch:what_is_data}, we noted that data conveys \emph{information}, which is something that reduces our uncertainty.  It is here that we see the connection between probability and data: probability refers to our degree of belief, thus quantifying our uncertainty.  Information reduces our uncertainty, and allows us to update our beliefs.  The combination of probability and data allows us to make rational decisions, and much of Data Science involves using data to make more informed decisions.
+
+\section{Outcomes, Events, and Probability Functions}
+There are three important pieces of probability: outcomes, events, and probability functions.  Whenever we reason about probability, we usually have an idea of what is \emph{possible}.  This is represented by what are called \textbf{outcomes}, which are the ``things'' under our considering.  In the die example above, there were six outcomes: one corresponding to each face on the die.  Imagine a dartboard: any spot on the board the dart could land would correspond to an outcome.
+
+\textbf{Events} refer to both outcomes and collections of outcomes.  In the die example, each outcome is also an event, however there are also events made up of multiple outcomes, such as ``rolling an even number.''  We do this becasue rolling an even number isn't a possible \emph{outcome} from the die (the die doesn't have a face for an ``even number,'' rather it has multiple faces that correspond to rolling an even number).  Events allow us to combine outcomes and reason about these combinations.
+
+Lastly, the \textbf{Probability Function} refers to how events are assigned probabilites.  You may be used to probability being in percentages, such as with ``there's a 30\% chance of rain tomorrow.''  In statistics, we use numbers between $0$ and $1$ to represent probabilities (so if you have a percentage, just divide it by $100$ to get the probability).  The probability function assigns events to probabilities (numbers between $0$ and $1$, inclusive).  Formally, we can write the probability function $F: e \to [0, 1],$ indicating that the function maps an event $e$ to a number in the range of $0$ and $1$
+
+\section{Bayes' Theorem}
+\label{sec:bayes_theorem}
+
+\section{Exercises}
+\begin{enumerate}
+\item Briefly explain the difference between an outcome and an event.
+\end{enumerate}

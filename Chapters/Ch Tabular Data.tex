@@ -1,0 +1,500 @@
+\chapter{Tabular Data}
+\label{ch:tabular_data}
+As discussed in Chapter \ref{ch:what_is_data}, data comes in many forms.  This chapter discusses one of the most common ways of storing and presenting data: via tables.
+If you've ever used a program that presents data in spreadsheet, such as Google Sheets or Microsoft Excel, you're familiar with \textbf{tabular data}, which is data presented in a table with rows and columns.
+
+In data science, the \emph{rows} of a table are called \textbf{entries}, and typically make up individual items of interest, such as players on a sports team, courses in a roster, or items in a store.  The \emph{columns} of a table are called \textbf{features}, and represent attributes or statistics for each entry.  Tabular data is structured in such a way that all entries share the same columns, and each entry has a value for all columns (though this value may indicate a missing or unknown value).  The individual cells of a table are called its \textbf{values}, and can contain quantitative or categorical data.  Each value represents a specific entry's data for a given feature.
+
+Two examples of tables can be found in Figure \ref{tab:sfot_coasters_table} and Figure \ref{tab:rice_courses_table}.  Tables usually include a \textbf{header row} row that provides a name for each feature.  The header row is not considered its own entry since it does not contain the same data as other rows.  To find a feature for a given entry (i.e. ``What is the top speed of Shockwave?'') you first find the row corresponding to the desired entry, in this case \verb+Shockwave+, and then find where it intersects the  column corresponding to the desired feature, in this case \verb+Top Speed (mph)+, to get the value \verb+60+.
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Ride Name} & \textbf{Inversions} &  \textbf{Top Speed (mph)} & \textbf{Height (ft)} \\
+\hline
+Titan & 0 & 85 & 245 \\
+New Texas Giant & 0 & 65 & 153 \\
+Batman: The Ride & 5 & 50 & 105 \\
+Mr. Freeze Reverse Blast & 1 & 70 & 218 \\
+Shockwave & 2 & 60 & 116 \\
+\hline
+\end{tabular}
+\normalsize
+\caption{Table of Roller Coasters at Six Flags Over Texas}
+\label{tab:sfot_coasters_table}
+\end{table}
+
+\begin{table}
+\centering
+\small
+\begin{tabularx}{\linewidth}{|X|l|l|l|}
+\hline
+\textbf{Course Name} & \textbf{Location} &  \textbf{Days} & \textbf{Time} \\
+\hline
+Elec 241: Fundamentals of Electrical Engineering & DCH1042 & M/W/F & 10:00am-10:50am \\ \hline
+Dsci 101: Intro to Data Science & LIU101 & T/Th & 2:00pm-5:00pm \\ \hline
+Phil 305: Ethics & HUM210 & M/W/F & 1:00pm-1:50pm \\ \hline
+Psyc 203: Cognitive Psychology & SEW301 & Th/F & 1:00pm-2:15pm \\
+\hline
+\end{tabularx}
+\normalsize
+\caption{Table of Classes at Rice University}
+\label{tab:rice_courses_table}
+\end{table}
+
+\section{Tabular Data in Computers}
+Data scientists need a way to store and load tabular data inside a computer, and there are many different formats to do this.  Luckily, it is usually very easy to convert from one tabular format to another without messing up your data or losing any information, and the different formats are typically tied to an individual program used to create, edit, and save your data (for instance, Excel uses the proprietary format \verb+.xlsx+ to save and load spreadsheet data).  This seciton introduces ways of representing tabular data inside a computer that can be loaded into Python as well as edited with programs such as Excel and Google Sheets.
+
+\subsection{CSVs: Comma Separated Values}
+\label{sec:csv_files}
+The most popular way to represent tabular data is with a \verb+.csv+ file, which stands for Comma Separated Values.  A \verb+.csv+ file is a plain text file that represents tabular data, where each \emph{value} is separated by a comma, and each \emph{entry} by a newline (a newline occurs when you hit \verb+enter+ or \verb+return+ on your keyboard).  This makes a \verb+.csv+ file a natural way of representing tabular data on a computer.  An example of \verb+.csv+ data for Table \ref{tab:sfot_coasters_table} is shown in Figure \ref{fig:sfot_coasters_csv}.
+
+\begin{figure}[H]
+\begin{minted}{text}
+Ride Name,Inversions,Top Speed (mph),Height (ft)
+Titan,0,85,245
+New Texas Giant,0,65,153
+Batman,5,50,105
+Mr Freeze,1,70,218
+Shockwave,2,60,116
+\end{minted}
+\caption{CSV of Roller Coasters at Six Flags Over Texas}
+\label{fig:sfot_coasters_csv}
+\end{figure}
+One of the benefits of \verb+.csv+ files is that they are plain text files, meaning they can be opened and edited with a basic text editor.  They can also be opened and saved in spreadsheet software such as Excel or Google Sheets, though they do not support some of the advanced features of standard Excel files (\verb+.xlsx+) such as different tabs and formulas.  However the simplicity of the \verb+.csv+ format makes it very easy to read them into a computer program.
+
+\subsection{TSVs: Tab Separated Values}
+\label{sec:tsv_files}
+A similar format to a \verb+.csv+ file is a \verb+.tsv+ file, which stands for \textbf{Tab Separated Values}.  Like a \verb+.csv+, a \verb+.tsv+ is a plain text file that represents each entry on a new line.  However unlike a \verb+.csv+, which uses commas to separate values, the values in a \verb+.tsv+ are separated by tabs.  The \verb+.tsv+ format is less common than the \verb+.csv+ format, but you may come across it every once in a while.  An example of \verb+.tsv+ data for Table \ref{tab:sfot_coasters_table} is shown in Figure \ref{fig:sfot_coasters_tsv}:
+
+\begin{figure}[H]
+\begin{minted}[tabsize=4]{text}
+Ride Name	Inversions	Top Speed (mph)	Height (ft)
+Titan	0	85	245
+New Texas Giant	0	65	153
+Batman	5	50	105
+Mr Freeze	1	70	218
+Shockwave	2	60	116
+\end{minted}
+\caption{TSV of Roller Coasters at Six Flags Over Texas}
+\label{fig:sfot_coasters_tsv}
+\end{figure}
+
+\section{Tabular Data in Python}
+Tabular data in Python is typically represented with a \verb+Pandas DataFrame+: \verb+Pandas+ is a library for Python that is used to represent \textbf{Pan}el \textbf{Da}ta'' (i.e. tabular data), and a \verb+DataFrame+ is the internal data type used to represent tabular data.  This means that to create a \verb+DataFrame+, you will first need to import the \verb+Pandas+ library, and then create a \verb+DataFrame+ from the imported library.  For example, suppose the \verb+.csv+ file in Figure \ref{fig:sfot_coasters_csv} is saved in a file called \verb+SFOT_RollerCoasters.csv+.  You can load this value into a Pandas DataFrame as follows, assuming the \verb+.csv+ is placed in the same directory as your Python script:
+
+\begin{minted}{python}
+# (1) Import the Pandas Library
+import pandas as pd
+# (2) Load the .csv into a DataFrame called df
+df = pd.read_csv("SFOT_RollerCoasters.csv")
+\end{minted}
+We can then \verb+print+ the dataframe stored in \verb+df+ to get the following result:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Images/TabularData/DataFrameExample-Pic}
+    \caption{A DataFrame in Python}
+    \label{fig:python_df_example}
+\end{figure}
+By default, \verb+readcsv()+ assumes your \verb+.csv+ has a header row. If your \verb+.csv+ does not header row,  set the named parameter \verb+header=None+.
+
+\subsubsection{DataFrame from a Dictionary}
+There are many other ways to create a DataFrame in Python.  One is to pass in a dictionary to the \verb+pd.DataFrame+ constructor, where the \emph{keys} of the dictionary are the column (feature) names and the \emph{values} of the dictionary are lists containing each row (entry's) value for that feature.  The code below creates the same DataFrame as that loaded from the CSV above:
+\begin{minted}[breaklines]{python}
+rides = {"Ride Name" : ["Titan", "New Texas Giant", "Batman", "Mr Freeze", "Shockwave"],
+         "Inversions" : [0, 0, 5, 1, 2],
+         "Top Speed (mph)" : [85, 65, 50, 70, 60],
+         "Height (ft)" : [245, 153, 105, 218, 116]}
+df = pd.DataFrame(rides)
+\end{minted}
+It can be a bit confusing to see the data presented this way because it appears as though each feature takes on a row, not a column.  It may be helpful to notice that each entry corresponds to a specific index shared across each of the lists.  For instance, Titan's values are found in the 0th index (first position) of each list.  The list index corresponding to each entry becomes that entry's index in the DataFrame.
+
+\subsubsection{DataFrame from a List of Lists}
+Another way to create a DataFrame is to pass in a list of lists to the \verb+pd.DataFrame+ constructor, where each of the inner lists corresponds to a single entry.  You should also specify the header row, which can be passed in as a list to the named parameter \verb+columns+.  The code below creates the same DataFrame as the examples above, created from a list of lists:
+\begin{minted}[breaklines]{python}
+rides = [["Titan", 0, 85, 245],
+         ["New Texas Giant", 0, 65, 154],
+         ["Batman", 5, 50, 105],
+         ["Mr Freeze", 1, 70, 218],
+         ["Shockwave", 2, 60, 116]]
+# Create the header row as well
+header_row = ["Ride Name", "Inversions", "Top Speed (mph)", "Height (ft)"]
+df = pd.DataFrame(rides, columns=header_row)
+\end{minted}
+
+\section{Index Columns}
+Tabular data typically includes a column called the \textbf{index} or \textbf{ID} that functions as a unique identifier for each entry.  Think of each index as an ``address'', since it is how Pandas finds and keeps track of each entry.  One key part of the index is it should be \emph{unique} for each entry; two rows of a table could have the same values in each column, so the index is what keeps rows distinct. 
+
+In fact, when we \verb+print+ the \verb+DataFrame+ above, we can see that Pandas automatically created an index column for us.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Images/TabularData/PandasIndexColumn-Pic}
+    \caption{Index Column in Python}
+    \label{fig:python_index_column}
+\end{figure}
+
+Why does it do this? This is because Pandas has no way of knowing which column (feature) it should use for the index.  Even if it picked one, such as \verb+Ride Name+ that currently has no duplicates, it has no guarantee that duplicates won't be added later (you can add features and values to an existing \verb+DataFrame+).  Keep in mind the computer ``sees'' each text character that makes up a word as a symbol, unlike you, it has no idea what these words mean, or which would be safe to use as an index.  Therefore it creates a new column to function as an index.
+
+If you'd like to specify an existing column for Pandas to use as a index, you can use the named parameter \verb+index_col=<Name Of Column>+ when creating your DataFrame.  Just be sure that your index is unique for each row (like an ID number) and not a person's name (as names may be duplicated).  When in doubt, it's best to let Pandas create and manage the index for you.  Note that the index column doesn't need to be meaningful to you as a data scientist (in the above example, these indices simply represent the order the items were found in the \verb+.csv+).  Rather, the index column exists primarily to allow Pandas to quickly access and sort entires internally.
+
+Note that this use of the term \emph{index}, referring to an index column in a DataFrame, is slightly different than the index of a Python list.  While both play the same role of identifying individual items, the index in a DataFrame is typically assosiated with a specific entry, while the index in a Python List is tied to the \emph{position} of each element in a list.  
+
+To better understand, consider sorting:  When you sort a Python list, the index of each element can (and likely will) change based on the result of sorting.  When you sort a Pandas DataFrame, however, the entries will be \emph{displayed} in a different order, but each entry will still have the original index it had before sorting.
+
+\section{Finding Values in a DataFrame}
+This section will focus on finding values in a DataFrame.  One method of finding values is \verb+print+ing the DataFrame and looking at the output.  While this visual method works for the tiny DataFrames we will be using in this section, data scientists need a method that can reliably locate individual values in massive DataFrames containing millions of entries.  The techniques for finding entries, features, and values in this section are appropriate for both small and large DataFrames.
+
+\subsection{Retrieving the Header Row}
+The \emph{header row} of a DataFrame is accessed via its \verb+.columns+ attribute.  This allows you to see all the feature or column names in a given DataFrame, as illustrated below: 
+\begin{minted}[breaklines]{python}
+# Retreves the header row, which has the column names
+print(df.columns)
+>>> Index(['Ride Name', 'Inversions', 'Top Speed (mph)', 'Height (ft)'], dtype='object')
+\end{minted}
+Note that the \verb+.columns+ attribute stores the column names as a Pandas Index, which is a data type that behaves like a list (you can even cast it to a list by passing it to the \verb+list()+ function).  This means you can index into it with \verb+[]+ and pass it to many functions that usually operate on lists, such as \verb+len()+.
+
+\subsection{Retrieving the Number of Rows and Columns}
+Chances are you'll want to know how many entires (rows) and features (columns) are in your DataFrame.  To find the number of entries, simply pass in your DataFrame to the \verb+len()+ function:
+\begin{minted}{python}
+num_entries = len(df)
+print(num_entries)
+>>> 5
+\end{minted}
+To find the number of features, you can use the \verb+len()+ function on the \verb+.columns+ attribute:
+\begin{minted}{python}
+num_features = len(df.columns)
+print(num_features)
+>>> 4
+\end{minted}
+Another way this can be done is using the \verb+.shape+ attribute of your DataFrame, which returns a tuple (think of it like a list) of the number of entries \emph{and} columns:
+\begin{minted}{python}
+df_shape = df.shape
+print(df_shape)
+# Returns (entries/rows, features/columns) 
+>>> (5, 4)
+\end{minted}
+
+\subsection{Retrieving Features (Columns)}
+% Similarly, to see the \emph{rows} of a DataFrame, you can use the typical indexing operator \verb+[]+ followed by the string name of a column to view all values for that feature.
+\subsubsection{Retrieving a Single Feature}
+To retreive a \emph{feature} or column of a DataFrame, use the indexing operator \verb+[]+ with a string containing the name of the desired feature (column) placed inside the square brackets.  For example, the following code retrieves the ``Ride Name'' feature from the DataFrame \verb+df+:
+
+\begin{minted}{python}
+# Accessing a column by indexing a name from the header row
+ride_name = df["Ride Name"]
+print(ride_name)
+>>> 0              Titan
+>>> 1    New Texas Giant
+>>> 2             Batman
+>>> 3          Mr Freeze
+>>> 4          Shockwave
+>>> Name: Ride Name, dtype: object
+\end{minted}
+Notice how Pandas preserved the index column when displaying the feature - this will come in handy later when we want to retrieve an entry that has a specific value for a given feature, and  allow us to answer the question ``What is the top speed, in mph, of the roller coaster named Mr Freeze?''.
+
+Be sure you type in the column name \emph{exactly} as it appears in the DataFrame, or Pandas will throw a \verb+KeyError+.  Even small changes, such as an extra space or capitalization will cause this error.  If you encounter such an error, use the \verb+.columns+ attribute to ensure you have the correct name for the desired column(s).
+
+\subsubsection{Retrieving a Multiple Features}
+You can also retrieve multiple features from a DataFrame by passing a \emph{list} of feature names into square brackets \verb+[]+:
+\begin{minted}{python}
+# Passing in a list of features to retrieve
+two_features = df[["Top Speed (mph)", "Height (ft)"]]
+print(two_features)
+>>>      Top Speed (mph)  Height (ft)
+>>> 0    85               245
+>>> 1    65               153
+>>> 2    50               105
+>>> 3    70               218
+>>> 4    60               116
+\end{minted}
+Be sure to enclose the indexes into an actual list; if you were to instead write \verb+df["Top Speed (mph)", "Height (ft)"]+, omitting the enclosing list, Pandas will throw a \verb+KeyError+.
+
+\subsubsection{Dataframes vs Series}
+Whenever you retrieve a single feature (column) of a DataFrame, the data type returned is called a Pandas \textbf{Series}.  A series is a one-dimensional collection of data along with corresponding indexes.  Using two square brackets specifically returns a DataFrame:
+\begin{minted}{python}
+# Data Type of a DataFrame
+type(df)
+>>> pandas.core.frame.DataFrame
+# A single column is a series
+type(df["Top Speed (mph)"])
+# Two square brackets returns a DataFrame
+>>> pandas.core.series.Series
+type(df[["Top Speed (mph)"]])
+>>> pandas.core.frame.DataFrame
+type(type(df[["Top Speed (mph)", "Ride Name"]]))
+>>> pandas.core.frame.DataFrame
+\end{minted}
+Pandas Series usually behave just like DataFrames, so in practice this difference usually doesn't matter.  However there are times certain functions require either a DataFrame or Series, and in that case, you will need to be aware of the data type in question.  You can easily \emph{cast} a Series object to a DataFrame using the \verb+to_frame()+ method on a Series object:
+\begin{minted}{python}
+ts = df["Top Speed (mph)"]
+print(type(ts))
+>>> pandas.core.series.Series
+ts_df = ts.to_frame()
+print(type(ts_df))
+>>> pandas.core.frame.DataFrame
+\end{minted}
+
+\subsection{Retrieving Entries (Rows)}
+\subsubsection{Retrieving a Single Entry}
+To retrieve a single \emph{entry} or row of a DataFrame, use the \verb+.loc+ attribute (short for ``locate'') followed by the indexing operator \verb+[]+, where the index of the desired entry is placed inside of the square brackets:
+\begin{minted}{python}
+# Index 1 corresponds to New Texas Giant
+new_texas_giant = df.loc[1]
+print(new_texas_giant)
+>>> Ride Name          New Texas Giant
+>>> Inversions                       0
+>>> Top Speed (mph)                 65
+>>> Height (ft)                    153
+>>> Name: 1, dtype: object
+\end{minted} 
+\subsubsection{Retrieving Multiple Entries}
+You can also retrieve multiple entries from a DataFrame by passing a \emph{list} of indexes into \verb+.loc[]+:
+\begin{minted}{python}
+three_entries = df.loc[[0, 2, 4]]
+print(three_entries)
+>>>      Ride Name  Inversions  Top Speed (mph)  Height (ft)
+>>> 0    Titan      0           85               245
+>>> 2    Batman     5           50               105
+>>> 4    Shockwave  2           60               116
+\end{minted}
+Be sure to enclose the indexes into an actual list; if you were to instead write \verb+df.loc[0, 2, 4]+, omitting the enclosing list, Pandas will throw an \newline \verb+IndexingError+.
+
+\subsection{Retrieving Values}
+\subsubsection{Retrieving a Single Value}
+Each value in a table occurs at an intersection of an entry (row) and feature (column).  Thus, retrieving values in a DataFrame is as simple as retrieving both a desired entry \emph{and} a desired feature.  The following example shows how this can be done: \verb+df.loc[1]+ returns the entry corresponding to \verb+New Texas Giant+, and \verb+["Top Speed (mph)"]+ retrieves the value correspondong to the ``Top Speed'' feature from this entry:
+\begin{minted}{python}
+# Let's get the speed of New Texas Giant
+desiredRow = df.loc[1]
+desiredVal = desiredRow["Top Speed (mph)"]
+print(desiredVal)
+>>> 65
+# In one line:
+print(df.loc[1]["Top Speed (mph)"])
+>>> 65
+\end{minted}
+Since Pandas preserves the index of each entry when retrieving a feature, you can do this operation ``backwards'' as well:
+\begin{minted}{python}
+# Retrieving the feature first, then the entry
+print(df["Top Speed (mph)"].loc[1])
+>>> 65
+\end{minted}
+
+\subsubsection{Retrieving Multiple Values}
+We can retrieve multiple values by providing a list of indexes and/or a list of features to each indexing operator.  For example the following code returns a subset (meaning a portion) of the DataFrame corresponding to three entries and two features:
+\begin{minted}{python}
+# Notice the quantity and position of the square brackets
+vals = df.loc[[0, 2, 4]][["Top Speed (mph)", "Height (ft)"]]
+print(vals)
+>>>      Top Speed (mph)  Height (ft)
+>>> 0    85               245
+>>> 2    50               105
+>>> 4    60               116
+\end{minted}
+
+\subsection{Answering Queries with Pandas}
+In Data Science, a \textbf{query} is a formal request from a collection of data stored in a computer, usually to answer a specific question.  Think of a query as something we would like to ``ask'' the dataset.  One example of a query, in plain English, is ``What is the name of the roller coaster in \verb+df+ has a top speed of 70mph?''  This section will teach you how to answer questions like this in Pandas using queries.
+\subsubsection{Boolean Indexing}
+In the examples above, we located entries by their indexes.  While indexes are easy for Pandas to use, they aren't always as meaningful for us humans.  We need another way to tell Pandas which entries we want, which Pandas can then turn into an index so it can fetch the desired data.  
+
+The first thing we'll do is apply a Boolean expression to our DataFrame, which is something that evaluates to \verb+True+ or \verb+False+ for each row.  As you write the expression, imagine Pandas looping through each row and assigning the result of the expression to that row's index.  Boolean expressions look like conditions you'd put inside of an \verb+if+-statement:
+
+\begin{minted}{python}
+# Let's look at the "Top Speed" feature
+top_speed = df["Top Speed (mph)"]
+print(top_speed)
+>>> 0    85
+>>> 1    65
+>>> 2    50
+>>> 3    70
+>>> 4    60
+>>> Name: Top Speed (mph), dtype: int64
+# Perform a Boolean expression on df:
+is_fast = df["Top Speed (mph)"] > 60
+print(is_fast)
+>>> 0     True
+>>> 1     True
+>>> 2    False
+>>> 3     True
+>>> 4    False
+>>> Name: Top Speed (mph), dtype: bool
+\end{minted}
+The next step is to use \textbf{Boolean Indexing}, which only returns the indices that are assosiated with \verb+True+.  You can think of it as sifting through your data and ``blocking out'' any indices labeled \verb+False+.  Since applying a Boolean expression also keeps the index for each row, we can use this with the \verb+.loc[]+ property to only return the entries assosiated with \verb+True+ (recall the \verb+.loc[]+ takes in an Index or collection of Indexes and returns the assosiated value(s)).
+\begin{minted}{python}
+# Using Boolean indexing on the boolean expression
+desired_entries = df.loc[is_fast]
+print(desired_entries)
+>>>     Ride Name       Inversions  Top Speed (mph)  Height (ft)
+>>> 0   Titan           0           85               245
+>>> 1   New Texas Giant 0           65               153
+>>> 3   Mr Freeze       1           70               218
+\end{minted}
+Of course, its rare to assign these results to indermediate variables -- usually, you'll see Boolean expression used directly inside the \verb+loc[]+ attribute, as shown below:
+ \begin{minted}{python}
+# Using Boolean indexing on the boolean expression
+desired_entries = df.loc[df["Top Speed (mph)"] > 60]
+print(desired_entries)
+>>>     Ride Name       Inversions  Top Speed (mph)  Height (ft)
+>>> 0   Titan           0           85               245
+>>> 1   New Texas Giant 0           65               153
+>>> 3   Mr Freeze       1           70               218
+\end{minted}
+\subsubsection{Answering Queries with Pandas}
+With these building blocks, we can now answer queries like the one we discussed at the beginning of this section, ``What is the name of the roller coaster in \verb+df+ has a top speed of 70mph?''  The first thing we need to do is retreive the entry assosiated with a top speed of 70mph.  this can be done with a Boolean expression and Boolean indexing as follows:
+\begin{minted}{python}
+desired_entry = df.loc[df["Top Speed (mph)"] == 70]
+print(desired_entry)
+>>>     Ride Name       Inversions  Top Speed (mph)  Height (ft)
+>>> 3   Mr Freeze       1           70               218
+\end{minted}
+From here, we can find the desired value using the indexing operator:
+\begin{minted}{python}
+desired_feature = desired_entry["Ride Name"]
+print(desired_feature)
+>>> 3    Mr Freeze
+>>> Name: Ride Name, dtype: object
+\end{minted}
+We can see Pandas is still maintaining the assosiated index, as well as the name of the feature and the data type, which means we can still use this value in a future \verb+.loc[]+ operation.  If we want to see only the value, we can use the \verb+.item()+ method, which will retrieve the contents of the cell and cast it to a Python data type:
+\begin{minted}{python}
+value_only = desired_feature.item()
+print(value_only)
+>>> "Mr Freeze"
+\end{minted}
+Keep in mind that \verb+.item()+ expects only a single value.  If there is more than one feature or value, Pandas will throw a \verb+ValueError+.
+
+\subsection{Positional Location (iLoc)}
+\label{sec:iloc}
+So far, we have been using Pandas' \verb+.loc[]+ operator along with an index to retreive entries in a DataFrame.  This is how you will (and should) index into DataFrames the majority of the time.  However there are times want to retrieve entries based on their \emph{position} in a table.  One such example is when we sort a table's entries by a certain feature.  Since indexes live (and thus move) with each entry, we need another way to retrieve entries based on where the entries are in a table.  
+
+In Pandas, the \verb+.iloc[]+ operator looks up values based on their \emph{position} in the table.  With it, you can find rows or columns by passing in an integer representing the position of value(s) you want to retrieve.  The example below shows how \verb+.iloc[]+ can be used:
+
+\begin{minted}{python}
+# Sort by Top Speed
+df_sorted = df.sort_values(by="Top Speed (mph)")
+print(df_sorted)
+>>>    Ride Name        Inversions  Top Speed (mph)  Height (ft)
+>>> 2  Batman           5           50               105
+>>> 4  Shockwave        2           60               116
+>>> 1  New Texas Giant  0           65               153
+>>> 3  Mr Freeze        1           70               218
+>>> 0  Titan            0           85               245
+slowest_entry = df_sorted.iloc[0]
+print(slowest_entry["Ride Name"])
+>>> "Batman"
+\end{minted}
+Note that by default, row indexes coincide with the the position of each entry in a table (meaning \verb+.loc[]+ and \verb+.iloc[]+ will return the same values).  It is only when changing the \emph{order} of entries in a table (i.e. by sorting, filtering, or removing rows) that these give different values.  When sorting, the indexes of each entry move with each row, as expected.  We thus needed to use \verb+iloc+ to get the entry at the first \emph{position} of the sorted table.
+
+\section{Dataframe Operations}
+\subsection{Sorting by Values}
+You can sort a DataFrame by a specific feature using the \verb+.sort_values()+ method.  In the parentheses, pass in a string of the feature you would like to sort by (you can also use the named parameter \verb+by=+).  By default, \verb+sort_values()+ returns a copy of the original DataFrame with the values sorted, so be sure to assign it to a new variable.
+\begin{minted}{python}
+# Sort by Top Speed
+df_sorted = df.sort_values(by="Top Speed (mph)")
+print(df_sorted)
+>>>    Ride Name        Inversions  Top Speed (mph)  Height (ft)
+>>> 2  Batman           5           50               105
+>>> 4  Shockwave        2           60               116
+>>> 1  New Texas Giant  0           65               153
+>>> 3  Mr Freeze        1           70               218
+>>> 0  Titan            0           85               245
+\end{minted}
+By default, \verb+sort_values()+ will sort the values in ascending order, which may or may not be what you want.  If you are trying to find the largest values, it usually makes sense to sort the values in \emph{descending} order, which can be done by setting the named parameter \verb+ascending=False+:
+\begin{minted}{python}
+# Sort by Top Speed
+df_sorted = df.sort_values(by="Top Speed (mph)", ascending=False)
+print(df_sorted)
+>>>    Ride Name        Inversions  Top Speed (mph)  Height (ft)
+>>> 0  Titan            0           85               245
+>>> 3  Mr Freeze        1           70               218
+>>> 1  New Texas Giant  0           65               153
+>>> 4  Shockwave        2           60               116
+>>> 2  Batman           5           50               105
+\end{minted}
+
+\section{DataFrame Operations}
+This section describes common operations that can be performed on DataFrames.
+\subsection{Adding New Features}
+You can easily create new features to an existing DataFrame by indexing with square brackets \verb+[]+, placing the new feature name inside the square brackets, and assigning it equal to a list of values:
+% \begin{minted}{python}
+% # Add a new feature to the DataFrame
+% # representing the duration of each ride in seconds
+% df["Ride Time"] = [210, 120, 105, 90, 120]
+% print(df)
+% >>>    Ride Name       ...  Top Speed (mph)  Height (ft)  Ride Time
+% >>> 0  Titan           ...  85               245          210
+% >>> 1  New Texas Giant ...  65               153          120
+% >>> 2  Batman          ...  50               105          105
+% >>> 3  Mr Freeze       ...  70               218          90
+% >>> 4  Shockwave       ...  60               116          120
+% \end{minted}
+\begin{minted}{python}
+# Add a new feature to the DataFrame
+# representing the length of each ride in feet
+df["Length"] = [5312, 4200, 2700, 1300, 3600]
+print(df)
+>>>    Ride Name       ...  Top Speed (mph)  Height (ft)  Length
+>>> 0  Titan           ...  85               245          5312
+>>> 1  New Texas Giant ...  65               153          4200
+>>> 2  Batman          ...  50               105          2700
+>>> 3  Mr Freeze       ...  70               218          1300
+>>> 4  Shockwave       ...  60               116          3600
+\end{minted}
+You can also assign features based on existing features in the table.  Suppose we wanted to find the average speed of each ride.  We have the length of each ride, and if we know the duration, we can divide the two to find the average speed (distance divided by time).  First, we add a new feature for the ride's overall duration:
+\begin{minted}{python}
+# Duration in seconds
+df["Duration"] = [210, 120, 105, 90, 140]
+df["Avg Speed"] = df["Length"] / df["Duration"]
+print(df)
+>>>    Ride Name       ...  Length  Duration  Avg Speed
+>>> 0  Titan           ...  5312    210       25.295238
+>>> 1  New Texas Giant ...  4200    120       35.000000
+>>> 2  Batman          ...  2700    105       25.714286
+>>> 3  Mr Freeze       ...  1300    90        14.444444
+>>> 4  Shockwave       ...  3600    140       25.714286
+\end{minted}
+Keep in mind this average speed is in feet per second (since length is in feet and duration is in feet per second).  To get the average speed in miles per hour, we need to convert from feet to miles and seconds to hours:
+\begin{minted}{python}
+df["Avg mph"] = df["Avg Speed"] * (60 * 60) / 5280
+print(df)
+>>>    Ride Name       ...  Length  Duration  Avg Speed  Avg mph
+>>> 0  Titan           ...  5312    210       25.295238  17.246753
+>>> 1  New Texas Giant ...  4200    120       35.000000  23.863636
+>>> 2  Batman          ...  2700    105       25.714286  17.532468
+>>> 3  Mr Freeze       ...  1300    90        14.444444  9.848485
+>>> 4  Shockwave       ...  3600    140       25.714286  17.532468
+\end{minted}
+\section{Merging Tables}
+
+\section{Exercises}
+\begin{enumerate}
+\item (Easy) Create a \verb+.csv+ file for the Roller Coasters at Six Flags over Texas with a text editor and save it on your computer.  Load it into Python using the \verb+load_csv()+ function in Pandas.
+\item (Easy) Add an entry in the Roller Coasters at Six Flags over Texas for a ride called ``Tormenta Rampaging Run'' (you can need to look up its stats online when filling them in).  Ensure the modified \verb+.csv+ file loads into Python correctly.
+\item (Easy) Create a .csv file for your own data.  Ensure it has at least 5 entries and 3 features.
+\item (Medium) Copy the TSV data from Figure \ref{fig:sfot_coasters_tsv} into a file called \newline \verb+SOFT_Coasters.tsv+ and load it into Python.  You can use the \verb+load_csv()+ function, but you'll need to modify the arguments so it loads the \verb+.tsv+ correctly.  The documentation on \verb+load_csv()+ will help: \url{https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html}.
+\item (Hard) What is one danger of not having an index column?
+\item (Hard) Suppose a feature in a table is for a person's addresses, which often includes newlines between the street address and city and a comma in between the city and state.  Answer the following questions about this situation
+    \begin{itemize}
+    \item How do you think a .csv would react to a value for \verb+Address+ that is \verb+123 Manchaca Road Austin, TX+?
+    \item Would this be the intended behavior? If not, propose a way to fix it.
+    \item Suppose tabs, commas, and newlines are included as data in a .csv file.  Propose a way to modify the data and/or a .csv reader to prevent any errors
+    \end{itemize}
+\item (Easy) Asnwer the following questions about Table \ref{tab:rice_courses_table}: 
+    \begin{itemize}
+        \item How many features are in the table?
+        \item How many entires are in the table?
+        \item How many values are in the table?
+        \item What kind of value (Discrete, Continuoues, Nominal, Ordinal) is found under the column correspodning to ``Location''
+        \item What data type in Python would you use to represent cells in the ``Days'' column?  Explain your reasoning.
+    \end{itemize}
+\item (Easy) Explain, in words, what \verb+len(df.columns)+ represents for a DataFrame \verb+df+ (do not simply say it represents the length of the \verb+.columns+ attribute of a dataframe).
+\item (Medium) How can you calculate the number of values in a DataFrame in Python?
+\item (Easy) What does \verb+sort_values()+ do when the feature to sort by contains strings (feel free to try it out yourself in code)?
+\item (Easy) Johnny sorted the dataframe in the code below, but the values don't seem to be in the right order?  What went wrong?
+\begin{minted}{python}
+df = pd.read_csv("SFOT_RollerCoasters.csv")
+df.sort_values(by="Top Speed (mph)")
+# Help, df isn't sorted!
+print(df)
+\end{minted}
+\end{enumerate}

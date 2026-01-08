@@ -1,0 +1,27 @@
+\chapter{Numpy}
+\label{ch:numpy}
+\section{What is Numpy}
+\label{sec:what_is_numpy}
+Numpy is a Python package that adds support for multi-dimensional arrays, along with functions to perform math on these arrays.  It is one of the most used Python libraries (perhaps the most-used Python library for Data Science).  One of the big reasons for its popularity is that these arrays can represent vectors and matrices, which means Numpy can be easily used for a branch of matheamtics called \textbf{linear algebra}.  Linear Algebra is the backbone of many machine learning algorithms, in partiuclar those in deep learning such as LLMs.  
+
+Since this book does not require knowledge of linear algebra, we won't be using Numpy as extensively as a more experienced data scientist would.  However we will still use Numpy arrays quite a bit when performing analysis on numerical data.  Furthermore, many other Python packages we will be discussing, such as \verb+sklearn+ use \verb+numpy+ both explicitly and under the hood.
+\subsection{The Numpy Array}
+The Numpy Array is \emph{the} central data type found in the Numpy package.  A \textbf{Numpy Array} contains an ordered sequence of numbers with a fixed size.  What makes Numpy arrays so useful is they come with many functions that allow us to perform math on these arrays very quickly.  Unlike lists, which are a general-purpose data container, Numpy Arrays are optimized for accessing and processing numerical data.
+
+\begin{table}[]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Feature} & \textbf{Numpy Array} & \textbf{List} \\
+\hline
+What can it store? & Numbers only & Anything \\ \hline
+All elements the same type? & Yes & No \\ \hline
+Fixed length/size? & Yes & No \\ \hline
+Comes with math functions? & Yes & No \\ \hline
+Speed & Really Fast & Slower \\ \hline
+\end{tabular}
+\caption{Numpy Array vs List}
+\label{tab:numpy_array_vs_list}
+\end{table}
+
+To create a numpy array, we use the constructor\footnote{A constructor refers to a function used to create an object of a class.} \verb+np.array()+.  Inside the parentheses, you can pass a list (or nested list) of numbers.  The number of elements in a 

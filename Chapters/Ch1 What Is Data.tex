@@ -1,0 +1,88 @@
+\chapter{Data}
+\label{ch:what_is_data}
+Data science is an interdisciplinary field that involves the collection, interpretation, and prediction of data, so we'll start by discussing data.
+\section{Data}
+
+\textbf{Data} is defined as a collection of discrete or continuous values that convey information, describing the quantity, quality, fact or statistics to be further interpreted.  There's a lot here in this definition so let's break it down a bit.  The first thing to note is data conveys \textbf{information},
+which is a board and imprecise term that refers to things that reduce our uncertainty. 
+
+Consider communication methods such as reading a book, sending a text, writing an email, and talking to your friend in person: information refers to the ``stuff'' that is sent through these mediums \citep{sep_information}.  One of the things to note is that information is \emph{immaterial}, as it is exists independently of whatever it is sent through.  Think about your grandmother's recipe for cookies: that same recipe can be communicated by her telling it to you via speech, then you writing it down on a piece of paper and sending it to a friend in the mail, who then reads it and sends it as a text to their boyfriend.  Information can thus exist in a mind, on a page with ink, and inside a computer stored via transistors.  One of the key features of information is it is \emph{about} something - the recipe discussed above is \emph{about} making cookies, and informs you how it should be done.
+
+Of course, these notions of ``information'' and ``aboutness'' are abstract, and our goal as data scientists is to get to something more precise so we can have a computer help us make decisions.  Computers are great at doing math and working with values, but not so great at dealing with abstract philosophical concepts.  This is where data comes in: data refers to a collection of \emph{values} that convey information, meaning data can be processed by computers.  Like information, data is \emph{about} something, meaning it is collected or created in a certain context, usually for a certain purpose.  Computers rarely have access to this context, so it is up to you, as the data scientist, to choose a method of processing this data that is appropriate for the context and purpose.
+
+\section{Categorical vs Quantitative Values}
+Data is made up of values, sometimes called data points, that fall into two broad categories: categorical values and quantitative values.  We make this distinction as the methods for analysis and prediction usually differ between the two.  \textbf{Qualitative values} can be represented by numbers, where mathematical operations like addition and multiplication make sense.  An example of qualitative data is the height of all students in a class: from this data one can find out largest height (comparison) and take an average from the collection (involves addition and division).  Information that can be measured and counted are good candidates for quantitative values.
+
+\textbf{Categorical values}, on the other hand, are values that fall into in categories that don't easily map to numbers.  Consider the names of students in a class: it doesn't make sense to talk about an ``average'' name.  Or consider a collection of ice cream flavors, such as \verb+{+\texttt{vanilla, chocolate, strawberry}\verb+}+: there isn't a ``largest'' ice cream flavor (while there may be a most popular flavor the popularity of each flavor would be quantitative data while the flavors themselves would still be categorical).  Things that don't easily map to numbers are good candidates for categorical values.
+
+Many data scientists still use numbers to represent categorical values - this is often done when coding as it can be faster to use numbers as labels than strings of text.  In this case, keep in mind that numerical operations such as averages or comparisons probably won't be that useful.  Just because something is represented by a number doesn't mean you should always perform arithmetic on it - when in doubt, refer to what the data is about!
+
+\begin{figure}
+\begin{tikzpicture}
+	[sibling distance=10em,
+	level distance=3.5em,
+	% level 1/.style={level distance=10mm},
+    % level 2/.style={level distance=5mm}
+	every node/.style={shape=rectangle,draw,align=center, rounded corners}]
+	\def\quantcolor{pink};
+	\def\catcolor{YellowGreen};
+\node[fill=CornflowerBlue]{Data}
+   child{node[xshift=-25, fill=\quantcolor]{Quantitative Data}
+      child{node[fill=\quantcolor]{Continuous Data}}
+	  child{node[xshift=-20, fill=\quantcolor](discrete){Discrete Data}}}
+   child{node[xshift=25, fill=\catcolor]{Categorical Data}
+      child{node[xshift=20, fill=\catcolor]{Nominal Data}}
+	  child{node[fill=\catcolor]{Ordinal Data}}};
+\end{tikzpicture}
+\label{fig:categorical_quantiative}
+\caption{Heirarchy of different data types}
+\end{figure}
+
+\subsection{Discrete vs Continuous Values}
+Quantitative values can be further broken down into Discrete vs Continuous values depending on whether there are gaps between different values.  \textbf{Continuous values} values as a range, and are usually represented by what are called real numbers (the collection of real numbers is denoted $\mathbb{R}$).  Consider a dimmer switch - as you move the dimmer from low to high, the light gets brighter.  It appears there are an uncountable number of places the switch can be between the two ends of the dimmer, each corresponding to the light being brighter or less bright.  Or consider distances - there appear to be an infinite number of points between your chair and your bed.  You can imagine splitting up that distance into smaller and smaller segments without end.  Values like this are called \emph{continuous}, from the latin word continuus meaning uninterrupted.  Things that can be measured, such as distance, length, and weight, are good candidates for continuous data.
+
+\textbf{Discrete values}, on the other hand, are values that have gaps or breaks between them.  Consider the number of points a basketball player makes during a game - baskets are worth 2 or 3 points, so it doesn't make sense to say someone scored $23 \frac{1}{3}$ points.  Things that represent counts are good candidates for discrete values.  Discrete values are often represented by integers ($\mathbb{Z}$).
+
+There are times values are technically discrete but we represent them with continuous values to make things easier.  For example, there's no such thing as a hundredth of a cent (despite what a gas station may lead you to believe), but it often makes sense to use continuous values to represent money, and simply round to the nearest cent when a final number is needed.  On the other hand, computers cannot represent numbers with infinite precision because they are built from a finite number of transistors, so technically all vales stored in a computer are, at bottom, discrete.  The distinction between continuous and discrete values exists to help you choose a method to help analyze your data, and with practice choosing the right one will become second nature.  Furthermore, once data is inside your computer, it is usually very easy to change from a discrete representation to a continuous-like representation and back when needed.
+
+\subsection{Nominal vs Ordinal Values}
+Like qualitative values, categorical values can be broken down into two subcategories as well: nominal and ordinal values.  \textbf{Nominal Values} refer to named categories that don't have an order (in fact the word has the same root as ``Nombre'' in Spanish, meaning ``name'').  The ice cream flavors \verb+{+\texttt{vanilla, chocolate, strawberry}\verb+}+
+don't have a meaningful order, and hence ice cream flavor represents a nominal value.
+
+
+\textbf{Ordinal Values}, on the other hand, \emph{do} have some order that provides some structure to the data.  Consider a family tree: there's a natural order of ancestry that describes the relationship between people.  It can be difficult to spot the difference between an ordinal (nominal) value and a discrete (quantitative) value, as both are often represented with numbers.  The family tree example above can't be easily reduced to a number, but the 5-item Likert scale, commonly found on surveys that asks participants to rank whether they agree with their statement on a scale of 1-5 with:
+\begin{enumerate}
+\item Strongly disagree
+\item Disagree
+\item Neither agree nor disagree
+\item Agree
+\item Strongly agree
+\end{enumerate}
+is harder to see (especially since the items are themselves associated with numbers).  The reason the Likert scale is considered ordinal and not discrete is that the numbers only specify order; they do \emph{not} provide measure or distance.  For instance, it doesn't make sense to say ``4. Agree'' is twice as much as ``2. Disagree.''  When deciding between ordinal and discrete values, consider whether adding two numbers within the scale gives a result that makes sense - if it does not, then chances the value is ordinal!
+
+\section{Exercises}
+\begin{enumerate}
+% \item (Easy) Give 3 examples of data.
+\item (Easy) Give 3 examples of data you wish you had
+\item (Medium) Give 3 examples of information that is \emph{not} considered data
+\item (Easy) Give an example of a value that is not data
+\item (Easy) Give 3 examples of continuous values
+\item (Easy) Give 3 examples of discrete values
+\item (Medium) For each of the following values, choose whether it contains categorical or quantitative values.  If it is categorical, label it as nominal or ordinal.  If it is numerical, label it as continuous or discrete:
+\begin{itemize}
+	\item First Class, Business Class, Economy Class
+    \item The number of carbon atoms in 1mg of a material
+    \item Breeds of dogs
+	\item Square footage of a house
+	\item Level of education
+	\item Home runs scored by a baseball team
+    \item Points a teams scores in a soccer game
+	\item How many children a family has
+    \item Your age in years
+	\item Letter grades one can receive
+	\item A Call of Duty player's KDR (in a First Person Shooter, a KDR refers to the number of kills (K) a player gets divided by number of times they die (D) in a given match)
+	\item Words in the dictionary
+	\item Eye colors
+\end{itemize}
+\item (Hard) The Likert scale discussed above accepts responses as an ordinal value.  Construct a similar scale that accepts responses as a quantitative value
+\end{enumerate}
